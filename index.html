@@ -4,18 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#55483f">
+<meta name="theme-color" content="#d9b9ae">
 
 <title>Althaf & Ameena | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream: #fbf7ef;
   --rose: #d9b9ae;
-  --gold: #b99a62;
-  --ink: #55483f;
+  --gold: #d9bd83;
+  --cream: #fbf5ef;
+  --ink: #725d53;
 }
 
 * {
@@ -33,14 +33,7 @@ body {
   font-family: Montserrat, sans-serif;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-/* =========================
-   FULL SCREEN WEDDING COVER
-========================= */
+/* HERO COVER */
 
 .hero {
   min-height: 100vh;
@@ -56,79 +49,104 @@ button {
 
   background:
     linear-gradient(
-      rgba(48, 35, 29, 0.38),
-      rgba(48, 35, 29, 0.48)
+      rgba(102, 75, 65, 0.34),
+      rgba(102, 75, 65, 0.43)
     ),
     url("./Images/Opening-Cover.png") center center / cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(238, 203, 188, 0.18),
+      transparent 65%
+    );
+  pointer-events: none;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  width: min(700px, 100%);
-  color: #fffaf2;
-  animation: heroReveal 1.5s ease both;
+  width: min(850px, 100%);
+  color: #fffaf4;
+  animation: reveal 1.8s ease both;
 }
 
 .hero .small {
-  color: #fff4e6;
   font-size: 11px;
   letter-spacing: 5px;
   text-transform: uppercase;
+  color: #fff8ee;
 }
 
 .hero h1 {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(48px, 8vw, 82px);
-  font-weight: 400;
+  font-size: clamp(55px, 8vw, 94px);
+  font-weight: 300;
   line-height: 1.05;
-  margin: 28px 0;
-  color: #fffaf2;
+  margin: 32px 0;
+  color: #fffaf4;
+  text-shadow: 0 3px 20px rgba(60, 40, 30, 0.15);
 }
 
-.hero .amp {
-  color: #e3c58d;
+.amp {
+  color: #e5c987;
   font-family: "Playfair Display", serif;
   font-style: italic;
 }
 
 .hero-line {
-  width: 100px;
+  width: 120px;
   height: 1px;
-  background: #d8b779;
-  margin: 25px auto;
+  background: var(--gold);
+  margin: 32px auto;
 }
 
 .hero-subtitle {
   font-size: 13px;
-  letter-spacing: 4px;
-  margin: 20px 0;
+  letter-spacing: 5px;
+  margin: 25px 0 18px;
+  color: #fffaf4;
 }
 
 .hero-date {
   font-family: "Playfair Display", serif;
   font-size: 18px;
-  color: #fffaf2;
-  margin: 20px 0 30px;
+  letter-spacing: 1px;
+  color: #fffaf4;
+  margin: 20px 0;
+}
+
+.monogram {
+  margin-top: 38px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  letter-spacing: 5px;
+  color: #fff4df;
 }
 
 .open-btn {
-  background: transparent;
-  border: 1px solid #e1c48e;
+  margin-top: 30px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(231, 204, 151, 0.9);
   color: white;
-  padding: 15px 35px;
+  padding: 13px 30px;
   letter-spacing: 3px;
-  font-size: 11px;
+  font-size: 10px;
   transition: .4s;
+  cursor: pointer;
 }
 
 .open-btn:hover {
-  background: #b99a62;
-  color: white;
+  background: #c2a16b;
   transform: translateY(-3px);
 }
 
-@keyframes heroReveal {
+@keyframes reveal {
   from {
     opacity: 0;
     transform: translateY(25px);
@@ -139,9 +157,7 @@ button {
   }
 }
 
-/* =========================
-   FLOATING PETALS
-========================= */
+/* FLOATING FLOWERS */
 
 .petals {
   position: absolute;
@@ -154,61 +170,32 @@ button {
 .petal {
   position: absolute;
   top: -40px;
-  color: #f4e2c9;
-  opacity: .7;
-  font-size: 17px;
+  color: #fff0e9;
+  opacity: .65;
+  font-size: 19px;
   animation: petalFall linear infinite;
 }
 
-.petal:nth-child(1) {
-  left: 10%;
-  animation-duration: 12s;
-}
-
-.petal:nth-child(2) {
-  left: 28%;
-  animation-duration: 15s;
-  animation-delay: 3s;
-}
-
-.petal:nth-child(3) {
-  left: 48%;
-  animation-duration: 13s;
-  animation-delay: 1s;
-}
-
-.petal:nth-child(4) {
-  left: 70%;
-  animation-duration: 16s;
-  animation-delay: 4s;
-}
-
-.petal:nth-child(5) {
-  left: 88%;
-  animation-duration: 14s;
-  animation-delay: 2s;
-}
+.petal:nth-child(1) { left: 10%; animation-duration: 13s; }
+.petal:nth-child(2) { left: 28%; animation-duration: 16s; animation-delay: 3s; }
+.petal:nth-child(3) { left: 48%; animation-duration: 14s; animation-delay: 1s; }
+.petal:nth-child(4) { left: 70%; animation-duration: 17s; animation-delay: 4s; }
+.petal:nth-child(5) { left: 88%; animation-duration: 15s; animation-delay: 2s; }
 
 @keyframes petalFall {
   0% {
     transform: translateY(-30px) rotate(0deg);
     opacity: 0;
   }
-  15% {
-    opacity: .7;
-  }
-  85% {
-    opacity: .6;
-  }
+  15% { opacity: .7; }
+  85% { opacity: .6; }
   100% {
     transform: translateY(110vh) translateX(70px) rotate(300deg);
     opacity: 0;
   }
 }
 
-/* =========================
-   INVITATION CONTENT
-========================= */
+/* INVITATION CONTENT */
 
 #invitation {
   display: none;
@@ -220,19 +207,17 @@ button {
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
 }
 
 .section {
   padding: 85px 22px;
   text-align: center;
+  background:
+    radial-gradient(circle at 0% 0%, #f5e4df 0, transparent 35%),
+    radial-gradient(circle at 100% 100%, #f4e6df 0, transparent 35%),
+    var(--cream);
 }
 
 .small {
@@ -272,9 +257,7 @@ button {
   margin: 20px 0 28px;
 }
 
-/* =========================
-   ARCH PHOTO
-========================= */
+/* COUPLE PHOTO */
 
 .photo-arch {
   position: relative;
@@ -296,41 +279,24 @@ button {
   border-radius: inherit;
 }
 
-/* FLOWER DECORATION */
-
 .flower {
   position: absolute;
   z-index: 2;
-  color: #b99a62;
+  color: #c59e9b;
   font-size: 32px;
   pointer-events: none;
   animation: flowerFloat 4s ease-in-out infinite;
-  text-shadow: 0 3px 10px #80664e30;
 }
 
-.flower-left {
-  left: -22px;
-  top: 32%;
-}
-
-.flower-right {
-  right: -22px;
-  top: 58%;
-  animation-delay: 1.5s;
-}
+.flower-left { left: -22px; top: 32%; }
+.flower-right { right: -22px; top: 58%; animation-delay: 1.5s; }
 
 @keyframes flowerFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(-10deg);
-  }
-  50% {
-    transform: translateY(-16px) rotate(12deg);
-  }
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-12px) rotate(12deg); }
 }
 
-/* =========================
-   RECEPTION DETAILS
-========================= */
+/* RECEPTION DETAILS */
 
 .details {
   max-width: 520px;
@@ -352,9 +318,7 @@ button {
   margin: 18px 0;
 }
 
-/* =========================
-   COUNTDOWN
-========================= */
+/* COUNTDOWN */
 
 .countdown {
   display: flex;
@@ -384,14 +348,12 @@ button {
   letter-spacing: 1px;
 }
 
-/* =========================
-   ENDING
-========================= */
+/* ENDING */
 
 .ending {
   padding: 95px 20px;
   text-align: center;
-  background: #eee3d8;
+  background: #f0dfda;
 }
 
 .ending p {
@@ -401,9 +363,7 @@ button {
   line-height: 1.8;
 }
 
-/* =========================
-   MUSIC BUTTON
-========================= */
+/* MUSIC BUTTON */
 
 .music {
   position: fixed;
@@ -417,11 +377,10 @@ button {
   border-radius: 30px;
   font-size: 11px;
   box-shadow: 0 4px 15px #00000015;
+  cursor: pointer;
 }
 
-/* =========================
-   MOBILE RESPONSIVE
-========================= */
+/* MOBILE */
 
 @media(max-width: 480px) {
   .hero {
@@ -429,7 +388,7 @@ button {
   }
 
   .hero h1 {
-    font-size: 52px;
+    font-size: 54px;
   }
 
   .hero .small {
@@ -438,7 +397,7 @@ button {
   }
 
   .hero-subtitle {
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 3px;
   }
 
@@ -451,24 +410,11 @@ button {
     width: 88%;
   }
 
-  .names {
-    font-size: 46px;
-  }
-
-  .section-title {
-    font-size: 37px;
-  }
-
-  .date {
-    font-size: 29px;
-  }
-
-  .ending p {
-    font-size: 19px;
-  }
+  .names { font-size: 46px; }
+  .section-title { font-size: 37px; }
+  .date { font-size: 29px; }
+  .ending p { font-size: 19px; }
 }
-
-/* REDUCED MOTION ACCESSIBILITY */
 
 @media(prefers-reduced-motion: reduce) {
   *,
@@ -484,7 +430,7 @@ button {
 
 <body>
 
-<!-- FULL SCREEN COVER -->
+<!-- WEDDING COVER -->
 
 <section class="hero" id="cover">
 
@@ -503,7 +449,7 @@ button {
     </div>
 
     <h1>
-      Ameena <span class="amp">&</span> Althaf
+      Althaf <span class="amp">&</span> Ameena
     </h1>
 
     <div class="hero-line"></div>
@@ -516,25 +462,22 @@ button {
       10 January 2027
     </div>
 
+    <div class="monogram">A & A</div>
+
     <button class="open-btn" onclick="openInvitation()">
       OPEN INVITATION ✦
     </button>
 
   </div>
-
 </section>
 
 <!-- MAIN INVITATION -->
 
 <main id="invitation">
 
-  <!-- COUPLE SECTION -->
-
   <section class="section">
 
-    <div class="small">
-      A beautiful beginning
-    </div>
+    <div class="small">A beautiful beginning</div>
 
     <div class="names">
       Althaf <span style="color:#b99a62">&</span> Ameena
@@ -543,7 +486,6 @@ button {
     <div class="rule"></div>
 
     <div class="photo-arch">
-
       <span class="flower flower-left">✿</span>
 
       <img
@@ -552,7 +494,6 @@ button {
       >
 
       <span class="flower flower-right">✿</span>
-
     </div>
 
     <p class="invite-text">
@@ -562,7 +503,7 @@ button {
 
   </section>
 
-  <!-- WEDDING RECEPTION -->
+  <!-- RECEPTION -->
 
   <section class="section" style="background:#f4ece3">
 
@@ -570,9 +511,7 @@ button {
       You are cordially invited to celebrate
     </div>
 
-    <h2 class="section-title">
-      Wedding Reception
-    </h2>
+    <h2 class="section-title">Wedding Reception</h2>
 
     <div class="rule"></div>
 
@@ -601,13 +540,9 @@ button {
 
   <section class="section">
 
-    <div class="small">
-      Counting the moments
-    </div>
+    <div class="small">Counting the moments</div>
 
-    <h2 class="section-title">
-      Until We Celebrate
-    </h2>
+    <h2 class="section-title">Until We Celebrate</h2>
 
     <div class="countdown">
 
@@ -639,13 +574,9 @@ button {
 
   <section class="ending">
 
-    <div class="small">
-      With love and gratitude
-    </div>
+    <div class="small">With love and gratitude</div>
 
-    <h2 class="section-title">
-      Thank You
-    </h2>
+    <h2 class="section-title">Thank You</h2>
 
     <p>
       Your presence and blessings<br>
@@ -680,9 +611,7 @@ button {
 
 <script>
 
-/* =========================
-   MUSIC CONTROL
-========================= */
+/* MUSIC CONTROL */
 
 const music = document.getElementById("weddingMusic");
 const musicButton = document.getElementById("musicButton");
@@ -724,9 +653,7 @@ function toggleMusic() {
   }
 }
 
-/* =========================
-   LIVE COUNTDOWN
-========================= */
+/* LIVE COUNTDOWN */
 
 function updateCountdown() {
 
@@ -735,22 +662,12 @@ function updateCountdown() {
   ).getTime();
 
   const now = Date.now();
-
   const diff = Math.max(0, target - now);
 
   const days = Math.floor(diff / 86400000);
-
-  const hours = Math.floor(
-    (diff % 86400000) / 3600000
-  );
-
-  const minutes = Math.floor(
-    (diff % 3600000) / 60000
-  );
-
-  const seconds = Math.floor(
-    (diff % 60000) / 1000
-  );
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
 
   document.getElementById("days").textContent =
     String(days).padStart(2, "0");
@@ -766,7 +683,6 @@ function updateCountdown() {
 }
 
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
 
 </script>

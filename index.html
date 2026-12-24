@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#eaf3ff">
-
 <title>Althaf & Ameena | Wedding Reception</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -20,13 +19,9 @@
   --muted: #718294;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -35,10 +30,7 @@ body {
   font-family: Montserrat, sans-serif;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
+button { font: inherit; cursor: pointer; }
 
 /* OPENING COVER */
 
@@ -64,7 +56,7 @@ button {
   z-index: -2;
   background-image: url("./Images/Opening-Cover-New.png");
   background-repeat: no-repeat;
-  background-position: center 55%;
+  background-position: center center;
   background-size: cover;
   animation: coverZoom 15s ease-in-out infinite alternate;
 }
@@ -109,10 +101,10 @@ button {
 
 .cover-names {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(55px, 10vw, 105px);
-  line-height: .95;
+  font-size: clamp(58px, 10vw, 112px);
+  line-height: .88;
   font-weight: 400;
-  margin: 25px 0;
+  margin: 28px 0;
   text-shadow: 0 4px 20px rgba(0,0,0,.25);
 }
 
@@ -132,27 +124,20 @@ button {
 }
 
 .cover-subtitle {
-  font-size: 12px;
-  letter-spacing: 5px;
-  margin: 20px 0;
+  font-size: 11px;
+  letter-spacing: 6px;
+  margin: 18px 0 26px;
 }
 
 .cover-date {
   font-family: "Playfair Display", serif;
-  font-size: 21px;
-  margin: 25px 0;
-}
-
-.cover-monogram {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 19px;
-  letter-spacing: 8px;
-  color: #f1dfbd;
-  margin: 30px 0;
+  font-size: 23px;
+  letter-spacing: 2px;
+  margin: 30px 0 16px;
 }
 
 .open-invitation {
-  margin-top: 20px;
+  margin-top: 25px;
   padding: 18px 38px;
   border: 1px solid #e7d1a5;
   background: rgba(255,255,255,.08);
@@ -198,28 +183,51 @@ button {
 }
 
 .petal-layer span:nth-child(1) {
-  left: 5%; font-size: 19px; animation-duration: 14s;
+  left: 5%;
+  font-size: 19px;
+  animation-duration: 14s;
 }
 .petal-layer span:nth-child(2) {
-  left: 15%; font-size: 14px; animation-duration: 17s; animation-delay: 3s;
+  left: 15%;
+  font-size: 14px;
+  animation-duration: 17s;
+  animation-delay: 3s;
 }
 .petal-layer span:nth-child(3) {
-  left: 28%; font-size: 21px; animation-duration: 15s; animation-delay: 1s;
+  left: 28%;
+  font-size: 21px;
+  animation-duration: 15s;
+  animation-delay: 1s;
 }
 .petal-layer span:nth-child(4) {
-  left: 40%; font-size: 16px; animation-duration: 19s; animation-delay: 5s;
+  left: 40%;
+  font-size: 16px;
+  animation-duration: 19s;
+  animation-delay: 5s;
 }
 .petal-layer span:nth-child(5) {
-  left: 53%; font-size: 20px; animation-duration: 16s; animation-delay: 2s;
+  left: 53%;
+  font-size: 20px;
+  animation-duration: 16s;
+  animation-delay: 2s;
 }
 .petal-layer span:nth-child(6) {
-  left: 65%; font-size: 15px; animation-duration: 18s; animation-delay: 4s;
+  left: 65%;
+  font-size: 15px;
+  animation-duration: 18s;
+  animation-delay: 4s;
 }
 .petal-layer span:nth-child(7) {
-  left: 77%; font-size: 22px; animation-duration: 15s; animation-delay: 6s;
+  left: 77%;
+  font-size: 22px;
+  animation-duration: 15s;
+  animation-delay: 6s;
 }
 .petal-layer span:nth-child(8) {
-  left: 90%; font-size: 17px; animation-duration: 20s; animation-delay: 2s;
+  left: 90%;
+  font-size: 17px;
+  animation-duration: 20s;
+  animation-delay: 2s;
 }
 
 @keyframes flowerFall {
@@ -229,7 +237,7 @@ button {
   }
   15% { opacity: .7; }
   100% {
-    transform: translate(55px,110vh) rotate(360deg);
+    transform: translate(85px,110vh) rotate(520deg);
     opacity: 0;
   }
 }
@@ -296,18 +304,25 @@ button {
   position: relative;
   z-index: 1;
   width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   background: #eaf3ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   padding: 20px;
+  overflow: hidden;
 }
 
 .couple-photo img {
   display: block;
-  width: 100%;
-  height: auto;
-  max-height: 850px;
+  width: auto;
+  height: 90vh;
+  height: 90svh;
+  max-width: min(100%, 900px);
   object-fit: contain;
-  object-position: center;
+  object-position: center center;
   margin: auto;
   animation: reveal 1.8s ease both;
 }
@@ -378,7 +393,7 @@ button {
   color: #8499ae;
 }
 
-/* RSVP */
+/* RSVP SECTION */
 
 .rsvp-section {
   position: relative;
@@ -603,11 +618,11 @@ button {
   box-shadow: 0 4px 15px #00000015;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media(max-width: 600px) {
   .cover-names {
-    font-size: clamp(50px, 14vw, 70px);
+    font-size: clamp(48px, 13vw, 76px);
   }
 
   .cover-eyebrow {
@@ -627,7 +642,15 @@ button {
   }
 
   .couple-photo {
-    padding: 8px;
+    min-height: 82svh;
+    padding: 12px;
+  }
+
+  .couple-photo img {
+    width: 100%;
+    height: auto;
+    max-height: 82svh;
+    object-fit: contain;
   }
 
   .rsvp-section {
@@ -686,29 +709,25 @@ button {
   <div class="cover-content">
 
     <div class="cover-eyebrow">
-      THE WEDDING RECEPTION OF
+      THE WEDDING OF
     </div>
 
     <div class="cover-star">✦</div>
 
     <h1 class="cover-names">
-      Althaf
-      <span>&</span>
       Ameena
+      <span>&</span>
+      Althaf
     </h1>
 
     <div class="cover-divider"></div>
 
-    <div class="cover-subtitle">
-      TOGETHER BEGINS FOREVER
-    </div>
-
     <div class="cover-date">
-      Sunday · 10 January 2027
+      10 · 01 · 2027
     </div>
 
-    <div class="cover-monogram">
-      A & A
+    <div class="cover-subtitle">
+      WEDDING RECEPTION
     </div>
 
     <button class="open-invitation" onclick="openInvitation()">
@@ -1098,9 +1117,9 @@ rsvpForm.addEventListener("submit", async function(e) {
     });
 
     /*
-      no-cors does not let the browser read
-      the Google Apps Script response.
-      Verify the saved response in Google Sheets.
+      The no-cors request does not let the browser
+      read the Apps Script response. Please verify
+      the response has appeared in Google Sheets.
     */
 
     document.getElementById("thankYouName").textContent =

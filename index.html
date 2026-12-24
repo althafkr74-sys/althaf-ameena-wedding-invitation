@@ -4,132 +4,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#55483f">
+
 <title>Althaf & Ameena | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream:#fbf7ef;
-  --rose:#d9b9ae;
-  --gold:#b99a62;
-  --ink:#55483f;
+  --cream: #fbf7ef;
+  --rose: #d9b9ae;
+  --gold: #b99a62;
+  --ink: #55483f;
 }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Montserrat,sans-serif;
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Montserrat, sans-serif;
 }
-button { font:inherit; cursor:pointer; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* =========================
+   FULL SCREEN WEDDING COVER
+========================= */
 
 .hero {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:30px 22px;
-  background:radial-gradient(circle at center,#fffdf8,#f2e8dc);
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(48, 35, 29, 0.38),
+      rgba(48, 35, 29, 0.48)
+    ),
+    url("./Images/Opening-Cover.png") center center / cover no-repeat;
 }
-.card {
-  width:min(440px,100%);
-  min-height:650px;
-  padding:30px;
-  text-align:center;
-  border:1px solid var(--gold);
-  outline:1px solid #c3a66e66;
-  outline-offset:7px;
-  background:#fffaf3;
-  box-shadow:0 25px 70px #78624b20;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(700px, 100%);
+  color: #fffaf2;
+  animation: heroReveal 1.5s ease both;
 }
-.cover-photo {
-  width:100%;
-  max-height:340px;
-  object-fit:cover;
-  margin:25px 0;
+
+.hero .small {
+  color: #fff4e6;
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
 }
-.small {
-  font-size:10px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  color:#9b8268;
+
+.hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(48px, 8vw, 82px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 28px 0;
+  color: #fffaf2;
 }
-h1 {
-  font-family:"Cormorant Garamond",serif;
-  font-size:58px;
-  font-weight:500;
-  line-height:1;
-  margin:20px 0;
-  color:#79604d;
+
+.hero .amp {
+  color: #e3c58d;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
 }
-.amp {
-  color:var(--gold);
-  font-style:italic;
+
+.hero-line {
+  width: 100px;
+  height: 1px;
+  background: #d8b779;
+  margin: 25px auto;
 }
-.invite-text {
-  font-family:"Playfair Display",serif;
-  font-style:italic;
-  font-size:19px;
-  line-height:1.7;
-  margin:20px 0 28px;
+
+.hero-subtitle {
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin: 20px 0;
 }
+
+.hero-date {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  color: #fffaf2;
+  margin: 20px 0 30px;
+}
+
 .open-btn {
-  background:#a98b61;
-  color:white;
-  border:0;
-  padding:15px 30px;
-  letter-spacing:2px;
-  font-size:11px;
-  text-transform:uppercase;
+  background: transparent;
+  border: 1px solid #e1c48e;
+  color: white;
+  padding: 15px 35px;
+  letter-spacing: 3px;
+  font-size: 11px;
+  transition: .4s;
 }
-.open-btn:hover { background:#806746; }
 
-#invitation { display:none; }
+.open-btn:hover {
+  background: #b99a62;
+  color: white;
+  transform: translateY(-3px);
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   FLOATING PETALS
+========================= */
+
+.petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  color: #f4e2c9;
+  opacity: .7;
+  font-size: 17px;
+  animation: petalFall linear infinite;
+}
+
+.petal:nth-child(1) {
+  left: 10%;
+  animation-duration: 12s;
+}
+
+.petal:nth-child(2) {
+  left: 28%;
+  animation-duration: 15s;
+  animation-delay: 3s;
+}
+
+.petal:nth-child(3) {
+  left: 48%;
+  animation-duration: 13s;
+  animation-delay: 1s;
+}
+
+.petal:nth-child(4) {
+  left: 70%;
+  animation-duration: 16s;
+  animation-delay: 4s;
+}
+
+.petal:nth-child(5) {
+  left: 88%;
+  animation-duration: 14s;
+  animation-delay: 2s;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-30px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: .7;
+  }
+  85% {
+    opacity: .6;
+  }
+  100% {
+    transform: translateY(110vh) translateX(70px) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   INVITATION CONTENT
+========================= */
+
+#invitation {
+  display: none;
+}
+
 #invitation.show {
-  display:block;
-  animation:fadeIn 1.2s ease;
-}
-@keyframes fadeIn {
-  from { opacity:0; transform:translateY(20px); }
-  to { opacity:1; transform:none; }
-}
-.section {
-  padding:85px 22px;
-  text-align:center;
-}
-.section-title {
-  font-family:"Cormorant Garamond",serif;
-  font-size:43px;
-  font-weight:500;
-  color:#80664e;
-  margin:12px 0;
-}
-.rule {
-  width:65px;
-  height:1px;
-  background:var(--gold);
-  margin:22px auto;
-}
-.names {
-  font-family:"Cormorant Garamond",serif;
-  font-size:55px;
-  color:#80664e;
-  line-height:1.1;
+  display: block;
+  animation: fadeIn 1.2s ease;
 }
 
-/* ARCH PHOTO DESIGN */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.section {
+  padding: 85px 22px;
+  text-align: center;
+}
+
+.small {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #9b8268;
+}
+
+.section-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 43px;
+  font-weight: 500;
+  color: #80664e;
+  margin: 12px 0;
+}
+
+.rule {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto;
+}
+
+.names {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 55px;
+  color: #80664e;
+  line-height: 1.1;
+}
+
+.invite-text {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.7;
+  margin: 20px 0 28px;
+}
+
+/* =========================
+   ARCH PHOTO
+========================= */
+
 .photo-arch {
   position: relative;
   width: min(370px, 90%);
   height: 460px;
   margin: 45px auto;
-  overflow: hidden;
+  overflow: visible;
   border-radius: 190px 190px 12px 12px;
   background: #eadfd3;
   box-shadow: 0 15px 40px #80664e20;
@@ -141,26 +293,29 @@ h1 {
   display: block;
   object-fit: cover;
   object-position: center;
+  border-radius: inherit;
 }
 
-/* FLOATING FLOWERS */
+/* FLOWER DECORATION */
+
 .flower {
   position: absolute;
   z-index: 2;
   color: #b99a62;
-  font-size: 30px;
+  font-size: 32px;
   pointer-events: none;
   animation: flowerFloat 4s ease-in-out infinite;
+  text-shadow: 0 3px 10px #80664e30;
 }
 
 .flower-left {
-  left: 5%;
-  top: 35%;
+  left: -22px;
+  top: 32%;
 }
 
 .flower-right {
-  right: 5%;
-  top: 55%;
+  right: -22px;
+  top: 58%;
   animation-delay: 1.5s;
 }
 
@@ -173,95 +328,155 @@ h1 {
   }
 }
 
-@media(max-width:480px) {
+/* =========================
+   RECEPTION DETAILS
+========================= */
+
+.details {
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 38px 20px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+
+.details p {
+  line-height: 2;
+  font-size: 14px;
+}
+
+.date {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 35px;
+  color: #92734f;
+  margin: 18px 0;
+}
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 35px auto;
+}
+
+.time-box {
+  min-width: 70px;
+  padding: 15px 10px;
+  background: #fffaf3;
+  border: 1px solid #dfceb1;
+}
+
+.time-box strong {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: #80664e;
+}
+
+.time-box small {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   ENDING
+========================= */
+
+.ending {
+  padding: 95px 20px;
+  text-align: center;
+  background: #eee3d8;
+}
+
+.ending p {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 5;
+  border: 1px solid var(--gold);
+  background: #fffaf0;
+  color: #80664e;
+  padding: 12px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  box-shadow: 0 4px 15px #00000015;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media(max-width: 480px) {
+  .hero {
+    background-position: center center;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .hero .small {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .hero-subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .section {
+    padding: 70px 18px;
+  }
+
   .photo-arch {
     height: 390px;
     width: 88%;
   }
-}
 
-@media(prefers-reduced-motion:reduce) {
-  .flower {
-    animation: none;
+  .names {
+    font-size: 46px;
+  }
+
+  .section-title {
+    font-size: 37px;
+  }
+
+  .date {
+    font-size: 29px;
+  }
+
+  .ending p {
+    font-size: 19px;
   }
 }
 
-.details {
-  max-width:520px;
-  margin:30px auto;
-  padding:38px 20px;
-  border-top:1px solid var(--gold);
-  border-bottom:1px solid var(--gold);
-}
-.details p {
-  line-height:2;
-  font-size:14px;
-}
-.date {
-  font-family:"Cormorant Garamond",serif;
-  font-size:35px;
-  color:#92734f;
-  margin:18px 0;
-}
-.countdown {
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:35px auto;
-}
-.time-box {
-  min-width:70px;
-  padding:15px 10px;
-  background:#fffaf3;
-  border:1px solid #dfceb1;
-}
-.time-box strong {
-  display:block;
-  font-family:"Cormorant Garamond",serif;
-  font-size:30px;
-  font-weight:500;
-  color:#80664e;
-}
-.time-box small {
-  font-size:9px;
-  letter-spacing:1px;
-}
-.ending {
-  padding:95px 20px;
-  text-align:center;
-  background:#eee3d8;
-}
-.ending p {
-  font-family:"Playfair Display",serif;
-  font-size:22px;
-  font-style:italic;
-  line-height:1.8;
-}
-.music {
-  position:fixed;
-  right:18px;
-  bottom:18px;
-  z-index:5;
-  border:1px solid var(--gold);
-  background:#fffaf0;
-  color:#80664e;
-  padding:12px 16px;
-  border-radius:30px;
-  font-size:11px;
-}
-@media(max-width:480px) {
-  .card { min-height:570px; padding:25px 18px; }
-  h1 { font-size:48px; }
-  .section { padding:70px 18px; }
-  .photo-frame { height:390px; }
-  .names { font-size:46px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*:before,*:after {
-    scroll-behavior:auto!important;
-    animation:none!important;
-    transition:none!important;
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>
@@ -269,61 +484,103 @@ h1 {
 
 <body>
 
+<!-- FULL SCREEN COVER -->
+
 <section class="hero" id="cover">
-  <div class="card">
-    <div class="small">The Wedding Of</div>
 
-    <h1>Althaf <span class="amp">&</span> Ameena</h1>
+  <div class="petals" aria-hidden="true">
+    <span class="petal">✿</span>
+    <span class="petal">❀</span>
+    <span class="petal">✿</span>
+    <span class="petal">❀</span>
+    <span class="petal">✿</span>
+  </div>
 
-    <div class="rule"></div>
+  <div class="hero-content">
 
-    <img class="cover-photo"
-         src="./Images/Opening-Cover.png"
-         alt="Wedding invitation cover">
+    <div class="small">
+      Together Begins Forever
+    </div>
+
+    <h1>
+      Ameena <span class="amp">&</span> Althaf
+    </h1>
+
+    <div class="hero-line"></div>
+
+    <div class="hero-subtitle">
+      WEDDING RECEPTION
+    </div>
+
+    <div class="hero-date">
+      10 January 2027
+    </div>
 
     <button class="open-btn" onclick="openInvitation()">
-      Tap to Open ✦
+      OPEN INVITATION ✦
     </button>
 
-    <p class="small" style="margin-top:20px">
-      A day to remember
-    </p>
   </div>
+
 </section>
+
+<!-- MAIN INVITATION -->
 
 <main id="invitation">
 
+  <!-- COUPLE SECTION -->
+
   <section class="section">
-    <div class="small">A beautiful beginning</div>
+
+    <div class="small">
+      A beautiful beginning
+    </div>
 
     <div class="names">
-      Althaf <span class="amp">&</span> Ameena
+      Althaf <span style="color:#b99a62">&</span> Ameena
     </div>
 
     <div class="rule"></div>
 
-    <div class="photo-frame">
+    <div class="photo-arch">
+
+      <span class="flower flower-left">✿</span>
+
       <img
         src="./Images/inside-image.webp"
         alt="Althaf and Ameena"
       >
+
+      <span class="flower flower-right">✿</span>
+
     </div>
 
     <p class="invite-text">
       Two hearts, one beautiful journey.<br>
       We would be honoured by your presence.
     </p>
+
   </section>
 
-  <section class="section" style="background:#f4ece3">
-    <div class="small">You are cordially invited to celebrate</div>
+  <!-- WEDDING RECEPTION -->
 
-    <h2 class="section-title">Wedding Reception</h2>
+  <section class="section" style="background:#f4ece3">
+
+    <div class="small">
+      You are cordially invited to celebrate
+    </div>
+
+    <h2 class="section-title">
+      Wedding Reception
+    </h2>
 
     <div class="rule"></div>
 
     <div class="details">
-      <div class="date">Sunday, 10 January 2027</div>
+
+      <div class="date">
+        Sunday, 10 January 2027
+      </div>
 
       <p>
         <strong>TIME</strong><br>
@@ -335,15 +592,25 @@ h1 {
         Riva Convention Centre<br>
         Thottumugham
       </p>
+
     </div>
+
   </section>
 
-  <section class="section">
-    <div class="small">Counting the moments</div>
+  <!-- COUNTDOWN -->
 
-    <h2 class="section-title">Until We Celebrate</h2>
+  <section class="section">
+
+    <div class="small">
+      Counting the moments
+    </div>
+
+    <h2 class="section-title">
+      Until We Celebrate
+    </h2>
 
     <div class="countdown">
+
       <div class="time-box">
         <strong id="days">00</strong>
         <small>DAYS</small>
@@ -363,13 +630,22 @@ h1 {
         <strong id="seconds">00</strong>
         <small>SECONDS</small>
       </div>
+
     </div>
+
   </section>
 
-  <section class="ending">
-    <div class="small">With love and gratitude</div>
+  <!-- ENDING -->
 
-    <h2 class="section-title">Thank You</h2>
+  <section class="ending">
+
+    <div class="small">
+      With love and gratitude
+    </div>
+
+    <h2 class="section-title">
+      Thank You
+    </h2>
 
     <p>
       Your presence and blessings<br>
@@ -381,26 +657,42 @@ h1 {
     <div class="names" style="font-size:43px">
       Althaf & Ameena
     </div>
+
   </section>
 
 </main>
+
+<!-- BACKGROUND MUSIC -->
 
 <audio id="weddingMusic" loop preload="auto">
   <source src="./Audio/wedding-music.mp3" type="audio/mpeg">
 </audio>
 
-<button class="music" id="musicButton"
-        style="display:none" onclick="toggleMusic()">
+<button
+  class="music"
+  id="musicButton"
+  style="display:none"
+  onclick="toggleMusic()"
+  aria-label="Turn background music on or off"
+>
   ♫ Music Off
 </button>
 
 <script>
+
+/* =========================
+   MUSIC CONTROL
+========================= */
+
 const music = document.getElementById("weddingMusic");
 const musicButton = document.getElementById("musicButton");
 
 function openInvitation() {
+
   document.getElementById("cover").style.display = "none";
+
   document.getElementById("invitation").classList.add("show");
+
   musicButton.style.display = "block";
 
   music.volume = 0.25;
@@ -415,38 +707,68 @@ function openInvitation() {
 }
 
 function toggleMusic() {
+
   if (music.paused) {
+
     music.play().then(() => {
       musicButton.textContent = "♫ Music On";
     }).catch(() => {
       musicButton.textContent = "♫ Music Off";
     });
+
   } else {
+
     music.pause();
     musicButton.textContent = "♫ Music Off";
+
   }
 }
 
+/* =========================
+   LIVE COUNTDOWN
+========================= */
+
 function updateCountdown() {
-  const target = new Date("2027-01-10T18:00:00+05:30").getTime();
+
+  const target = new Date(
+    "2027-01-10T18:00:00+05:30"
+  ).getTime();
+
   const now = Date.now();
+
   const diff = Math.max(0, target - now);
 
+  const days = Math.floor(diff / 86400000);
+
+  const hours = Math.floor(
+    (diff % 86400000) / 3600000
+  );
+
+  const minutes = Math.floor(
+    (diff % 3600000) / 60000
+  );
+
+  const seconds = Math.floor(
+    (diff % 60000) / 1000
+  );
+
   document.getElementById("days").textContent =
-    String(Math.floor(diff / 86400000)).padStart(2, "0");
+    String(days).padStart(2, "0");
 
   document.getElementById("hours").textContent =
-    String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+    String(hours).padStart(2, "0");
 
   document.getElementById("minutes").textContent =
-    String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    String(minutes).padStart(2, "0");
 
   document.getElementById("seconds").textContent =
-    String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
+
 </script>
 
 </body>

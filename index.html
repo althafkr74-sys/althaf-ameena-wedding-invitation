@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -101,10 +100,10 @@ button { font: inherit; cursor: pointer; }
 
 .cover-names {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(58px, 10vw, 112px);
-  line-height: .88;
+  font-size: clamp(55px, 10vw, 105px);
+  line-height: .95;
   font-weight: 400;
-  margin: 28px 0;
+  margin: 25px 0;
   text-shadow: 0 4px 20px rgba(0,0,0,.25);
 }
 
@@ -124,20 +123,27 @@ button { font: inherit; cursor: pointer; }
 }
 
 .cover-subtitle {
-  font-size: 11px;
-  letter-spacing: 6px;
-  margin: 18px 0 26px;
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin: 20px 0;
 }
 
 .cover-date {
   font-family: "Playfair Display", serif;
-  font-size: 23px;
-  letter-spacing: 2px;
-  margin: 30px 0 16px;
+  font-size: 21px;
+  margin: 25px 0;
+}
+
+.cover-monogram {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  letter-spacing: 8px;
+  color: #f1dfbd;
+  margin: 30px 0;
 }
 
 .open-invitation {
-  margin-top: 25px;
+  margin-top: 20px;
   padding: 18px 38px;
   border: 1px solid #e7d1a5;
   background: rgba(255,255,255,.08);
@@ -237,7 +243,7 @@ button { font: inherit; cursor: pointer; }
   }
   15% { opacity: .7; }
   100% {
-    transform: translate(85px,110vh) rotate(520deg);
+    transform: translate(55px,110vh) rotate(360deg);
     opacity: 0;
   }
 }
@@ -298,7 +304,7 @@ button { font: inherit; cursor: pointer; }
   margin: auto;
 }
 
-/* COUPLE PHOTO */
+/* COUPLE PHOTO - FULL SCREEN AND CENTERED */
 
 .couple-photo {
   position: relative;
@@ -622,7 +628,7 @@ button { font: inherit; cursor: pointer; }
 
 @media(max-width: 600px) {
   .cover-names {
-    font-size: clamp(48px, 13vw, 76px);
+    font-size: clamp(50px, 14vw, 70px);
   }
 
   .cover-eyebrow {
@@ -709,25 +715,29 @@ button { font: inherit; cursor: pointer; }
   <div class="cover-content">
 
     <div class="cover-eyebrow">
-      THE WEDDING OF
+      THE WEDDING RECEPTION OF
     </div>
 
     <div class="cover-star">✦</div>
 
     <h1 class="cover-names">
-      Ameena
-      <span>&</span>
       Althaf
+      <span>&</span>
+      Ameena
     </h1>
 
     <div class="cover-divider"></div>
 
-    <div class="cover-date">
-      10 · 01 · 2027
+    <div class="cover-subtitle">
+      TOGETHER BEGINS FOREVER
     </div>
 
-    <div class="cover-subtitle">
-      WEDDING RECEPTION
+    <div class="cover-date">
+      Sunday · 10 January 2027
+    </div>
+
+    <div class="cover-monogram">
+      A & A
     </div>
 
     <button class="open-invitation" onclick="openInvitation()">
@@ -978,15 +988,12 @@ button { font: inherit; cursor: pointer; }
 
     <p class="script-text">
       Your presence and blessings
-      will make our celebration
-      even more special.
+      will make our day even more special.
     </p>
 
     <div class="names">
       Althaf & Ameena
     </div>
-
-    <div class="cover-star">✦</div>
 
   </section>
 
@@ -1003,6 +1010,7 @@ button { font: inherit; cursor: pointer; }
   id="musicButton"
   style="display:none"
   onclick="toggleMusic()"
+  aria-label="Turn background music on or off"
 >
   ♫ Music Off
 </button>
@@ -1033,7 +1041,7 @@ function openInvitation() {
   window.scrollTo(0, 0);
 }
 
-/* MUSIC */
+/* MUSIC CONTROL */
 
 function toggleMusic() {
 
@@ -1117,15 +1125,16 @@ rsvpForm.addEventListener("submit", async function(e) {
     });
 
     /*
-      The no-cors request does not let the browser
-      read the Apps Script response. Please verify
-      the response has appeared in Google Sheets.
+      The browser cannot read the Google Apps Script
+      response when using no-cors mode.
+      Please verify the new RSVP row in Google Sheets.
     */
 
     document.getElementById("thankYouName").textContent =
       "Thank you, " + guestName + "!";
 
     form.style.display = "none";
+
     document.getElementById("successCard").classList.add("show");
 
     document.getElementById("successCard").scrollIntoView({

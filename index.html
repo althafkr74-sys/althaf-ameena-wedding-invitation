@@ -637,6 +637,54 @@ body {
   .time-box {width:72px}
 }
 
+/* MOBILE OPENING COVER: PREVENT DUPLICATE TEXT */
+
+@media screen and (max-width:768px) {
+
+  .cover {
+    height:100svh;
+    min-height:100svh;
+    padding:0;
+    overflow:hidden;
+  }
+
+  .cover::before {
+    background-size:100% 100%;
+    background-position:center;
+    animation:none;
+  }
+
+  .cover-content {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    animation:none;
+  }
+
+  /* Hide duplicate HTML text because the poster already contains it */
+  .cover-content > *:not(.open-invitation) {
+    display:none !important;
+  }
+
+  /* Invisible clickable area over the invitation button in the image */
+  .open-invitation {
+    position:absolute;
+    left:20%;
+    top:80%;
+    width:60%;
+    height:7%;
+    margin:0;
+    padding:0;
+    opacity:0;
+    border:0;
+    background:transparent;
+    color:transparent;
+    cursor:pointer;
+    z-index:5;
+  }
+}
+
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     animation:none !important;

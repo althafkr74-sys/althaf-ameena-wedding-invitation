@@ -1,748 +1,697 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eaf3ff">
+<meta name="theme-color" content="#eaf3fa">
 <title>Althaf & Ameena | Wedding Reception</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --blue: #eaf3ff;
-  --blue-light: #f5f9ff;
-  --blue-card: #f1f7ff;
-  --gold: #bba477;
-  --dark: #354454;
-  --muted: #718294;
+  --blue:#eaf3fa;
+  --blue-light:#f5f9fc;
+  --blue-mid:#dcebf5;
+  --blue-dark:#526b7d;
+  --gold:#b99b68;
+  --text:#354958;
 }
 
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-  margin: 0;
-  background: var(--blue);
-  color: var(--dark);
-  font-family: Montserrat, sans-serif;
+  margin:0;
+  background:var(--blue);
+  color:var(--text);
+  font-family:Montserrat,sans-serif;
 }
-
-button { font: inherit; cursor: pointer; }
 
 /* OPENING COVER */
 
 .cover {
-  min-height: 100vh;
-  min-height: 100svh;
-  width: 100%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  text-align: center;
-  padding: 35px 20px;
-  isolation: isolate;
-  background: #8c7770;
+  min-height:100vh;
+  min-height:100svh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  padding:30px 20px;
+  background:#a99a92;
+  isolation:isolate;
 }
 
 .cover::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background-image: url("./Images/Opening-Cover-New.png");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  animation: coverZoom 15s ease-in-out infinite alternate;
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:url("./Images/Opening-Cover-New.png") center/cover no-repeat;
+  animation:coverZoom 12s ease-in-out infinite alternate;
 }
 
 .cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(45, 38, 36, .35),
-    rgba(45, 38, 36, .18),
-    rgba(45, 38, 36, .55)
-  );
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(180deg,rgba(40,35,32,.3),rgba(40,35,32,.12),rgba(40,35,32,.45));
 }
 
 @keyframes coverZoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.045); }
+  from {transform:scale(1)}
+  to {transform:scale(1.07)}
 }
 
 .cover-content {
-  width: min(750px, 100%);
-  color: #fffaf4;
-  animation: reveal 1.8s ease both;
-  position: relative;
-  z-index: 2;
+  width:min(700px,100%);
+  color:#fffaf2;
+  animation:fadeUp 1.8s ease both;
 }
 
 .cover-eyebrow {
-  font-size: 11px;
-  letter-spacing: 6px;
-  text-transform: uppercase;
+  font-size:11px;
+  letter-spacing:6px;
+  text-transform:uppercase;
 }
 
 .cover-star {
-  color: #e5ce9e;
-  font-size: 25px;
-  margin: 20px 0;
+  color:#e5c68b;
+  font-size:25px;
+  margin:25px 0;
 }
 
 .cover-names {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(55px, 10vw, 105px);
-  line-height: .95;
-  font-weight: 400;
-  margin: 25px 0;
-  text-shadow: 0 4px 20px rgba(0,0,0,.25);
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(55px,10vw,105px);
+  line-height:.9;
+  font-weight:400;
+  margin:25px 0;
 }
 
 .cover-names span {
-  display: block;
-  color: #e7d1a5;
-  font-style: italic;
-  font-size: .75em;
-  margin: 10px 0;
+  display:block;
+  color:#e7c991;
+  font-style:italic;
+  font-size:.7em;
+  margin:12px 0;
 }
 
 .cover-divider {
-  width: 130px;
-  height: 1px;
-  background: #e5ce9e;
-  margin: 30px auto;
+  width:130px;
+  height:1px;
+  background:#e5c68b;
+  margin:35px auto;
 }
 
 .cover-subtitle {
-  font-size: 12px;
-  letter-spacing: 5px;
-  margin: 20px 0;
+  font-size:11px;
+  letter-spacing:5px;
 }
 
 .cover-date {
-  font-family: "Playfair Display", serif;
-  font-size: 21px;
-  margin: 25px 0;
+  font-family:"Playfair Display",serif;
+  font-size:21px;
+  margin:30px 0;
 }
 
 .cover-monogram {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 19px;
-  letter-spacing: 8px;
-  color: #f1dfbd;
-  margin: 30px 0;
+  font-family:"Cormorant Garamond",serif;
+  font-size:20px;
+  letter-spacing:8px;
+  color:#f1d9ac;
+  margin:30px 0;
 }
 
 .open-invitation {
-  margin-top: 20px;
-  padding: 18px 38px;
-  border: 1px solid #e7d1a5;
-  background: rgba(255,255,255,.08);
-  color: #fffaf2;
-  font-size: 10px;
-  letter-spacing: 5px;
-  transition: .4s;
+  margin-top:20px;
+  padding:19px 38px;
+  border:1px solid #e7c991;
+  background:rgba(255,255,255,.08);
+  color:white;
+  font-size:10px;
+  letter-spacing:5px;
+  cursor:pointer;
+  transition:.4s;
 }
 
 .open-invitation:hover {
-  background: #e5d5b5;
-  color: #354454;
-  transform: translateY(-3px);
+  background:#d9c18d;
+  color:#35291f;
 }
 
-/* ANIMATIONS */
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.petal-layer {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.petal-layer span {
-  position: absolute;
-  top: -45px;
-  color: #a8c6d8;
-  opacity: .72;
-  animation: flowerFall linear infinite;
-}
-
-.petal-layer span:nth-child(1) {
-  left: 5%;
-  font-size: 19px;
-  animation-duration: 14s;
-}
-.petal-layer span:nth-child(2) {
-  left: 15%;
-  font-size: 14px;
-  animation-duration: 17s;
-  animation-delay: 3s;
-}
-.petal-layer span:nth-child(3) {
-  left: 28%;
-  font-size: 21px;
-  animation-duration: 15s;
-  animation-delay: 1s;
-}
-.petal-layer span:nth-child(4) {
-  left: 40%;
-  font-size: 16px;
-  animation-duration: 19s;
-  animation-delay: 5s;
-}
-.petal-layer span:nth-child(5) {
-  left: 53%;
-  font-size: 20px;
-  animation-duration: 16s;
-  animation-delay: 2s;
-}
-.petal-layer span:nth-child(6) {
-  left: 65%;
-  font-size: 15px;
-  animation-duration: 18s;
-  animation-delay: 4s;
-}
-.petal-layer span:nth-child(7) {
-  left: 77%;
-  font-size: 22px;
-  animation-duration: 15s;
-  animation-delay: 6s;
-}
-.petal-layer span:nth-child(8) {
-  left: 90%;
-  font-size: 17px;
-  animation-duration: 20s;
-  animation-delay: 2s;
-}
-
-@keyframes flowerFall {
-  0% {
-    transform: translate(0,-40px) rotate(0deg);
-    opacity: 0;
-  }
-  15% { opacity: .7; }
-  100% {
-    transform: translate(55px,110vh) rotate(360deg);
-    opacity: 0;
-  }
+@keyframes fadeUp {
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 /* MAIN INVITATION */
 
 #invitation {
-  display: none;
-  position: relative;
-  overflow: hidden;
+  display:none;
+  position:relative;
+  overflow:hidden;
+  background:var(--blue);
 }
 
 #invitation.show {
-  display: block;
-  animation: reveal 1.5s ease both;
+  display:block;
+  animation:fadeUp 1.2s ease both;
 }
 
 .invitation-section {
-  position: relative;
-  z-index: 1;
-  padding: 90px 20px;
-  text-align: center;
+  position:relative;
+  z-index:1;
+  padding:85px 20px;
+  text-align:center;
   background:
-    radial-gradient(circle at 0% 0%, #dcecff, transparent 45%),
-    radial-gradient(circle at 100% 100%, #e2efff, transparent 45%),
+    radial-gradient(circle at 0 0,#f9fcff,transparent 45%),
+    radial-gradient(circle at 100% 100%,#dcebf5,transparent 45%),
     var(--blue);
 }
 
 .eyebrow {
-  font-size: 10px;
-  letter-spacing: 5px;
-  color: #8499ae;
-  text-transform: uppercase;
+  font-size:10px;
+  letter-spacing:5px;
+  color:#8a795c;
+  text-transform:uppercase;
 }
 
 .section-title {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(39px, 6vw, 55px);
-  font-weight: 400;
-  color: #354454;
-  margin: 20px 0;
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(40px,6vw,55px);
+  font-weight:400;
+  color:#354958;
+  margin:20px 0;
 }
 
 .gold-line {
-  width: 75px;
-  height: 1px;
-  background: var(--gold);
-  margin: 25px auto;
+  width:75px;
+  height:1px;
+  background:var(--gold);
+  margin:25px auto;
 }
 
 .script-text {
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: 19px;
-  line-height: 1.9;
-  color: #718294;
-  max-width: 550px;
-  margin: auto;
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+  font-size:19px;
+  line-height:1.9;
+  color:#718697;
+  max-width:540px;
+  margin:auto;
 }
 
 /* COUPLE PHOTO */
 
 .couple-photo {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  background: #eaf3ff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 20px;
-  overflow: hidden;
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:min(90vh,750px);
+  min-height:450px;
 }
 
 .couple-photo img {
-  display: block;
-  width: auto;
-  height: 90vh;
-  height: 90svh;
-  max-width: min(100%, 900px);
-  object-fit: contain;
-  object-position: center center;
-  margin: auto;
-  animation: reveal 1.8s ease both;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
 }
 
-/* RECEPTION DETAILS */
+/* SAVE THE DATE CARD */
 
-.details-card {
-  max-width: 650px;
-  margin: 40px auto 0;
-  padding: 45px 25px;
-  background: rgba(255,255,255,.42);
-  border: 1px solid #c7d6e5;
-  border-radius: 28px;
-  box-shadow: 0 15px 35px rgba(70,100,130,.07);
+.save-date-section {
+  padding:85px 18px 100px;
+  text-align:center;
+  position:relative;
+  z-index:1;
+  background:
+    radial-gradient(circle at 15% 20%,#f9fcff,transparent 40%),
+    linear-gradient(135deg,#eaf3fa,#dcebf5);
 }
 
-/* RECEPTION STAGE PHOTO CARD */
-
-.reception-card {
-  max-width: 560px;
-  margin: 42px auto 0;
-  overflow: hidden;
-  border: 1px solid #c7d6e5;
-  border-radius: 28px;
-  background: rgba(255,255,255,.58);
-  box-shadow: 0 18px 42px rgba(70,100,130,.10);
+.decorative-mark {
+  color:#8da68f;
+  font-size:25px;
+  letter-spacing:8px;
+  margin-bottom:35px;
 }
 
-.reception-card-image {
-  width: 100%;
-  height: 320px;
-  display: block;
-  object-fit: cover;
-  object-position: center;
+.save-date-card {
+  width:min(505px,100%);
+  margin:55px auto 0;
+  overflow:hidden;
+  border:1px solid #c5d5df;
+  border-radius:30px 30px 75px 75px;
+  background:rgba(255,255,255,.42);
+  box-shadow:0 15px 35px rgba(75,100,120,.10);
 }
 
-.reception-card-content {
-  padding: 34px 25px 40px;
+.save-date-image {
+  width:100%;
+  height:340px;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  border-radius:28px 28px 65px 65px;
 }
 
-.reception-card-content .detail-label:first-child {
-  margin-top: 0;
+.save-date-content {
+  padding:42px 25px 38px;
 }
 
-.reception-card-content .detail-value {
-  margin-top: 8px;
+.save-date-label {
+  font-size:10px;
+  letter-spacing:5px;
+  color:#8a795c;
+  margin-bottom:20px;
 }
 
-.reception-card .detail-date {
-  font-size: 31px;
-  margin: 10px 0 22px;
+.save-date-venue {
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(27px,5vw,36px);
+  font-weight:500;
+  line-height:1.2;
+  color:#354958;
+  margin:0 0 28px;
 }
 
-.detail-date {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 35px;
-  color: #607b95;
-  margin: 20px 0;
+.save-date-info {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-items:center;
+  color:#617889;
+  font-size:14px;
 }
 
-.detail-label {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #8499ae;
-  margin-top: 28px;
+.save-date-info div {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  line-height:1.6;
 }
 
-.detail-value {
-  font-family: "Playfair Display", serif;
-  font-size: 19px;
-  line-height: 1.9;
-  color: #52687d;
-  margin-top: 10px;
+.info-icon {
+  color:#9c865c;
+  font-size:17px;
+}
+
+.map-button {
+  display:inline-block;
+  margin-top:35px;
+  padding:17px 32px;
+  border:1px solid #9eb5c5;
+  border-radius:40px;
+  background:#d1e2ed;
+  color:#354958;
+  text-decoration:none;
+  font-size:10px;
+  letter-spacing:4px;
+  transition:.3s;
+}
+
+.map-button:hover {
+  background:#bdd3e1;
+  transform:translateY(-2px);
+}
+
+/* VENUE MAP */
+
+.map-section {
+  padding:75px 18px;
+  text-align:center;
+  position:relative;
+  z-index:1;
+  background:var(--blue);
+}
+
+.map-card {
+  max-width:760px;
+  margin:40px auto 0;
+  padding:12px;
+  background:rgba(255,255,255,.55);
+  border:1px solid #c5d5df;
+  border-radius:28px;
+  box-shadow:0 15px 35px rgba(75,100,120,.09);
+}
+
+.map-frame {
+  overflow:hidden;
+  border-radius:20px;
+}
+
+.map-frame iframe {
+  display:block;
+  width:100%;
+  height:350px;
+  border:0;
+}
+
+.map-details {
+  padding:22px 15px;
+}
+
+.map-details h3 {
+  font-family:"Cormorant Garamond",serif;
+  font-size:30px;
+  font-weight:500;
+  margin:5px 0 10px;
+}
+
+.map-details p {
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+  color:#718697;
+  line-height:1.8;
 }
 
 /* COUNTDOWN */
 
 .countdown {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 13px;
-  margin: 40px auto 0;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:13px;
+  margin:40px auto 0;
 }
 
 .time-box {
-  width: 88px;
-  padding: 17px 8px;
-  background: rgba(255,255,255,.65);
-  border: 1px solid #cbd9e8;
-  border-radius: 8px;
+  width:85px;
+  padding:16px 8px;
+  background:rgba(255,255,255,.65);
+  border:1px solid #c5d5df;
 }
 
 .time-box strong {
-  display: block;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 35px;
-  font-weight: 400;
-  color: #607b95;
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:34px;
+  font-weight:400;
+  color:#617889;
 }
 
 .time-box small {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #8499ae;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#8a795c;
 }
 
-/* RSVP SECTION */
+/* RSVP */
 
 .rsvp-section {
-  position: relative;
-  z-index: 1;
-  padding: 90px 20px;
-  text-align: center;
-  background:
-    radial-gradient(circle at 15% 15%, #dcecff, transparent 45%),
-    linear-gradient(135deg, #edf5ff, #e5f0ff);
-}
-
-.rsvp-heading .section-title {
-  font-size: 50px;
+  position:relative;
+  z-index:1;
+  min-height:700px;
+  padding:90px 20px;
+  text-align:center;
+  overflow:hidden;
+  background:linear-gradient(135deg,#eaf3fa,#dcebf5);
 }
 
 .rsvp-description {
-  max-width: 500px;
-  margin: 0 auto 55px;
-  font-family: "Playfair Display", serif;
-  font-size: 18px;
-  font-style: italic;
-  line-height: 1.8;
-  color: #718294;
+  max-width:500px;
+  margin:0 auto 55px;
+  font-family:"Playfair Display",serif;
+  font-size:18px;
+  font-style:italic;
+  line-height:1.8;
+  color:#718697;
 }
 
 .rsvp-form {
-  max-width: 560px;
-  margin: auto;
-  padding: 48px 45px;
-  text-align: left;
-  background: rgba(255,255,255,.48);
-  border: 1px solid #c5d5e5;
-  border-radius: 35px;
-  box-shadow: 0 15px 35px rgba(70,100,130,.08);
+  max-width:560px;
+  margin:auto;
+  padding:45px;
+  text-align:left;
+  background:rgba(255,255,255,.43);
+  border:1px solid #c5d5df;
+  border-radius:35px;
+  box-shadow:0 15px 35px rgba(75,100,120,.09);
+  backdrop-filter:blur(5px);
 }
 
-.rsvp-form > label {
-  display: block;
-  margin: 5px 4px 14px;
-  color: #71869a;
-  font-size: 11px;
-  letter-spacing: 3px;
+.rsvp-form label.field-label {
+  display:block;
+  margin:5px 4px 14px;
+  color:#647b8c;
+  font-size:11px;
+  letter-spacing:3px;
 }
 
 .rsvp-form input[type="text"],
 .rsvp-form textarea {
-  width: 100%;
-  padding: 16px 20px;
-  margin-bottom: 35px;
-  border: 1px solid #c5d5e5;
-  border-radius: 30px;
-  background: rgba(255,255,255,.55);
-  color: #465b70;
-  font-family: Montserrat, sans-serif;
-  font-size: 14px;
-  outline: none;
+  width:100%;
+  padding:16px 20px;
+  margin-bottom:35px;
+  border:1px solid #c5d5df;
+  border-radius:30px;
+  background:rgba(255,255,255,.4);
+  color:#526675;
+  font-family:Montserrat,sans-serif;
+  font-size:14px;
+  outline:none;
 }
 
 .rsvp-form textarea {
-  border-radius: 23px;
-  min-height: 120px;
-  resize: vertical;
+  border-radius:23px;
+  min-height:120px;
+  resize:vertical;
 }
 
 .rsvp-form input:focus,
 .rsvp-form textarea:focus {
-  border-color: #829eb9;
+  border-color:#8daabd;
+  box-shadow:0 0 0 3px rgba(120,160,185,.12);
 }
 
 .attendance-options {
-  display: flex;
-  gap: 14px;
-  margin-bottom: 38px;
+  display:flex;
+  gap:14px;
+  margin-bottom:38px;
 }
 
 .attendance-option {
-  flex: 1;
-  position: relative;
-  cursor: pointer;
+  flex:1;
+  position:relative;
+  cursor:pointer;
 }
 
 .attendance-option input {
-  position: absolute;
-  opacity: 0;
+  position:absolute;
+  opacity:0;
 }
 
 .attendance-option span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 60px;
-  padding: 12px 10px;
-  border: 1px solid #c5d5e5;
-  border-radius: 35px;
-  color: #52687d;
-  font-size: 13px;
-  text-align: center;
-  transition: .3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:60px;
+  padding:12px;
+  border:1px solid #c5d5df;
+  border-radius:35px;
+  color:#617889;
+  font-size:13px;
+  text-align:center;
+  transition:.3s;
 }
 
 .attendance-option input:checked + span {
-  background: #d6e7f8;
-  border-color: #91abc5;
-  color: #354454;
+  background:#cbdfea;
+  border-color:#8daabd;
+  color:#354958;
 }
 
 .attendance-option input:focus-visible + span {
-  outline: 2px solid #829eb9;
-  outline-offset: 3px;
+  outline:2px solid #718b9d;
+  outline-offset:3px;
 }
 
 .rsvp-submit {
-  display: block;
-  margin: 35px auto 0;
-  min-width: 215px;
-  padding: 20px 35px;
-  border: 1px solid #a9bfd4;
-  border-radius: 40px;
-  background: #d5e6f7;
-  color: #354454;
-  font-size: 11px;
-  letter-spacing: 5px;
-  transition: .3s;
+  display:block;
+  margin:35px auto 0;
+  min-width:215px;
+  padding:20px 35px;
+  border:1px solid #9eb5c5;
+  border-radius:40px;
+  background:#d1e2ed;
+  color:#354958;
+  font-size:11px;
+  letter-spacing:5px;
+  cursor:pointer;
+  transition:.3s;
 }
 
 .rsvp-submit:hover {
-  background: #c3d9ed;
-  transform: translateY(-3px);
+  background:#bdd3e1;
+  transform:translateY(-3px);
 }
 
 .rsvp-submit:disabled {
-  opacity: .6;
-  cursor: wait;
+  opacity:.6;
+  cursor:wait;
 }
 
 #rsvpStatus {
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 20px;
-  color: #607b95;
+  text-align:center;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:20px;
+  color:#526675;
 }
 
-/* RSVP SUCCESS CARD */
+/* SUCCESS SCREEN */
 
-.success-card {
-  display: none;
-  max-width: 560px;
-  margin: auto;
-  padding: 55px 35px;
-  text-align: center;
-  background: rgba(255,255,255,.55);
-  border: 1px solid #c5d5e5;
-  border-radius: 35px;
-  box-shadow: 0 15px 35px rgba(70,100,130,.08);
-  animation: reveal 1s ease both;
+.rsvp-success {
+  max-width:560px;
+  margin:auto;
+  padding:60px 35px;
+  text-align:center;
+  background:rgba(255,255,255,.48);
+  border:1px solid #c5d5df;
+  border-radius:35px;
+  box-shadow:0 15px 35px rgba(75,100,120,.09);
+  backdrop-filter:blur(5px);
+  animation:successReveal 1.2s ease both;
 }
 
-.success-card.show {
-  display: block;
+@keyframes successReveal {
+  from {opacity:0;transform:translateY(25px) scale(.97)}
+  to {opacity:1;transform:translateY(0) scale(1)}
 }
 
-.success-check {
-  width: 62px;
-  height: 62px;
-  border: 1px solid #a9bfd4;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 28px;
-  color: #6f91ad;
-  font-size: 30px;
+.success-icon {
+  width:60px;
+  height:60px;
+  margin:0 auto 30px;
+  border:1px solid #9eb5c5;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:27px;
+  color:#648397;
 }
 
-.success-card h2 {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(32px, 6vw, 43px);
-  font-weight: 500;
-  color: #354454;
-  margin: 20px 0;
+.rsvp-success h2 {
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(30px,5vw,40px);
+  font-weight:500;
+  color:#354958;
+  margin:15px 0;
 }
 
-.success-card p {
-  font-family: "Playfair Display", serif;
-  font-size: 18px;
-  font-style: italic;
-  line-height: 1.9;
-  color: #718294;
+.rsvp-success p {
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+  font-size:18px;
+  line-height:1.9;
+  color:#718697;
 }
 
-/* FINAL THANK YOU */
+/* THANK YOU */
 
 .thank-you {
-  position: relative;
-  z-index: 1;
-  padding: 95px 20px;
-  text-align: center;
-  background: #e2eefb;
+  position:relative;
+  z-index:1;
+  padding:100px 20px;
+  text-align:center;
+  background:#dcebf5;
 }
 
 .thank-you .names {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 43px;
-  color: #607b95;
-  margin-top: 30px;
+  font-family:"Cormorant Garamond",serif;
+  font-size:43px;
+  color:#617889;
+  margin-top:30px;
 }
 
-/* MUSIC */
+/* FALLING FLOWERS */
+
+.flower-layer {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:3;
+}
+
+.flower-layer span {
+  position:absolute;
+  top:-60px;
+  color:#9bb9cc;
+  opacity:.65;
+  text-shadow:0 2px 5px rgba(255,255,255,.6);
+  animation:flowerFall linear infinite;
+  will-change:transform;
+}
+
+.flower-layer span:nth-child(1) {left:5%;font-size:19px;animation-duration:13s}
+.flower-layer span:nth-child(2) {left:15%;font-size:15px;animation-duration:17s;animation-delay:2s}
+.flower-layer span:nth-child(3) {left:27%;font-size:22px;animation-duration:15s;animation-delay:4s}
+.flower-layer span:nth-child(4) {left:39%;font-size:17px;animation-duration:19s;animation-delay:1s}
+.flower-layer span:nth-child(5) {left:51%;font-size:20px;animation-duration:14s;animation-delay:5s}
+.flower-layer span:nth-child(6) {left:63%;font-size:16px;animation-duration:18s;animation-delay:3s}
+.flower-layer span:nth-child(7) {left:75%;font-size:23px;animation-duration:16s;animation-delay:6s}
+.flower-layer span:nth-child(8) {left:87%;font-size:18px;animation-duration:20s;animation-delay:2s}
+.flower-layer span:nth-child(9) {left:96%;font-size:15px;animation-duration:15s;animation-delay:4s}
+
+@keyframes flowerFall {
+  0% {transform:translate3d(0,-60px,0) rotate(0deg);opacity:0}
+  12% {opacity:.7}
+  50% {transform:translate3d(45px,50vh,0) rotate(180deg)}
+  100% {transform:translate3d(-30px,110vh,0) rotate(360deg);opacity:0}
+}
+
+/* MUSIC BUTTON */
 
 .music-button {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 10;
-  border: 1px solid #b9cde0;
-  background: #f7fbff;
-  color: #607b95;
-  padding: 13px 17px;
-  border-radius: 30px;
-  font-size: 11px;
-  box-shadow: 0 4px 15px #00000015;
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:10;
+  border:1px solid #a9c0ce;
+  background:#f5f9fc;
+  color:#526b7d;
+  padding:13px 17px;
+  border-radius:30px;
+  font-size:11px;
+  cursor:pointer;
+  box-shadow:0 4px 15px #00000015;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
-@media(max-width: 600px) {
-  .cover-names {
-    font-size: clamp(50px, 14vw, 70px);
-  }
-
-  .cover-eyebrow {
-    letter-spacing: 4px;
-  }
-
-  .cover-subtitle {
-    letter-spacing: 4px;
-  }
-
-  .cover-date {
-    font-size: 18px;
-  }
-
-  .invitation-section {
-    padding: 75px 18px;
-  }
-
-  .couple-photo {
-    min-height: 82svh;
-    padding: 12px;
-  }
-
-  .couple-photo img {
-    width: 100%;
-    height: auto;
-    max-height: 82svh;
-    object-fit: contain;
-  }
-
-  .reception-card-image {
-    height: 245px;
-  }
-
-  .reception-card-content {
-    padding: 28px 18px 32px;
-  }
-
-  .reception-card .detail-date {
-    font-size: 27px;
-  }
-
-  .rsvp-section {
-    padding: 70px 16px;
-  }
-
-  .rsvp-form,
-  .success-card {
-    padding: 35px 22px;
-    border-radius: 27px;
-  }
-
-  .attendance-options {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .rsvp-description {
-    font-size: 16px;
-  }
-
-  .detail-date {
-    font-size: 29px;
-  }
-
-  .time-box {
-    width: 72px;
-  }
+@media(max-width:600px) {
+  .cover-names {font-size:clamp(50px,14vw,70px)}
+  .cover-eyebrow {letter-spacing:4px}
+  .cover-subtitle {letter-spacing:3px}
+  .invitation-section {padding:65px 18px}
+  .couple-photo {height:70vh;min-height:420px}
+  .save-date-section {padding:65px 15px}
+  .save-date-image {height:260px}
+  .save-date-content {padding:35px 18px}
+  .rsvp-section {padding:70px 16px}
+  .rsvp-form {padding:35px 22px;border-radius:27px}
+  .rsvp-success {padding:45px 22px;border-radius:27px}
+  .attendance-options {flex-direction:column;gap:12px}
+  .rsvp-description {font-size:16px}
+  .time-box {width:72px}
+  .map-frame iframe {height:280px}
+  .map-card {margin-top:30px;padding:9px}
 }
 
-@media(prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    scroll-behavior: auto !important;
-    transition: none !important;
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none !important;
+    scroll-behavior:auto !important;
+    transition:none !important;
   }
 }
 </style>
@@ -753,20 +702,8 @@ button { font: inherit; cursor: pointer; }
 <!-- OPENING COVER -->
 
 <section class="cover" id="cover">
-
-  <div class="petal-layer" aria-hidden="true">
-    <span>✿</span><span>❀</span>
-    <span>✽</span><span>❀</span>
-    <span>✿</span><span>❁</span>
-    <span>✽</span><span>❀</span>
-  </div>
-
   <div class="cover-content">
-
-    <div class="cover-eyebrow">
-      THE WEDDING RECEPTION OF
-    </div>
-
+    <div class="cover-eyebrow">THE WEDDING RECEPTION OF</div>
     <div class="cover-star">✦</div>
 
     <h1 class="cover-names">
@@ -776,23 +713,13 @@ button { font: inherit; cursor: pointer; }
     </h1>
 
     <div class="cover-divider"></div>
-
-    <div class="cover-subtitle">
-      TOGETHER BEGINS FOREVER
-    </div>
-
-    <div class="cover-date">
-      Sunday · 10 January 2027
-    </div>
-
-    <div class="cover-monogram">
-      A & A
-    </div>
+    <div class="cover-subtitle">TOGETHER BEGINS FOREVER</div>
+    <div class="cover-date">Sunday · 10 January 2027</div>
+    <div class="cover-monogram">A & A</div>
 
     <button class="open-invitation" onclick="openInvitation()">
       OPEN INVITATION ✦
     </button>
-
   </div>
 </section>
 
@@ -800,117 +727,144 @@ button { font: inherit; cursor: pointer; }
 
 <main id="invitation">
 
-  <!-- FALLING FLOWERS -->
-
-  <div class="petal-layer" aria-hidden="true">
-    <span>✿</span><span>❀</span>
-    <span>✽</span><span>❀</span>
-    <span>✿</span><span>❁</span>
-    <span>✽</span><span>❀</span>
+  <div class="flower-layer" aria-hidden="true">
+    <span>✿</span><span>❀</span><span>✽</span>
+    <span>❁</span><span>✿</span><span>❀</span>
+    <span>✽</span><span>❁</span><span>✿</span>
   </div>
 
   <!-- WELCOME -->
 
   <section class="invitation-section">
-
-    <div class="eyebrow">
-      WITH LOVE AND HAPPINESS
-    </div>
-
-    <h2 class="section-title">
-      A Beautiful Beginning
-    </h2>
-
+    <div class="eyebrow">WITH LOVE AND HAPPINESS</div>
+    <h2 class="section-title">A Beautiful Beginning</h2>
     <div class="gold-line"></div>
-
     <p class="script-text">
       Two hearts, one beautiful journey.
       We would be delighted to have you
       with us as we celebrate this special day.
     </p>
-
   </section>
 
   <!-- COUPLE PHOTO -->
 
   <section class="couple-photo">
-    <img
-      src="./Images/inside-image.png"
-      alt="Althaf and Ameena"
-    >
+    <img src="./Images/inside-image.png" alt="Althaf and Ameena">
   </section>
 
-  <!-- RECEPTION DETAILS -->
+  <!-- SAVE THE DATE CARD -->
 
-  <section class="invitation-section">
+  <section class="save-date-section">
 
-    <div class="eyebrow">
-      THE CELEBRATION
-    </div>
+    <div class="decorative-mark">━━ ❧ ━━</div>
 
-    <h2 class="section-title">
-      Save the Date
-    </h2>
-
-    <div class="gold-line"></div>
+    <div class="eyebrow">THE CELEBRATION</div>
+    <h2 class="section-title">Save the Date</h2>
 
     <p class="script-text">
-      We warmly invite you to join us
-      and celebrate this beautiful beginning
-      with your presence and blessings.
+      Sunday, 10 January 2027
     </p>
 
-    <div class="reception-card">
+    <div class="save-date-card">
 
       <img
-        class="reception-card-image"
-        src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85"
-        alt="Elegant wedding reception stage decorated with flowers"
-        loading="lazy"
+        class="save-date-image"
+        src="./Images/reception-stage.png"
+        alt="Elegant white floral wedding reception stage"
       >
 
-      <div class="reception-card-content">
+      <div class="save-date-content">
 
-        <div class="detail-label">WEDDING RECEPTION</div>
+        <div class="save-date-label">
+          WEDDING RECEPTION
+        </div>
 
-        <h3 class="detail-value" style="font-size:clamp(25px,5vw,34px);margin:12px 0 22px;">
+        <h3 class="save-date-venue">
           Riva Convention Centre
         </h3>
 
-        <div class="detail-date">
-          Sunday, 10 January 2027
+        <div class="save-date-info">
+
+          <div>
+            <span class="info-icon">▦</span>
+            <span>Sunday, 10 January 2027</span>
+          </div>
+
+          <div>
+            <span class="info-icon">◷</span>
+            <span>6:00 PM – 9:00 PM</span>
+          </div>
+
+          <div>
+            <span class="info-icon">⌖</span>
+            <span>Thottumugham, Aluva</span>
+          </div>
+
         </div>
 
-        <div class="detail-label">TIME</div>
-
-        <div class="detail-value">
-          6:00 PM – 9:00 PM
-        </div>
-
-        <div class="detail-label">LOCATION</div>
-
-        <div class="detail-value">
-          Thottumugham, Aluva<br>
-          Ernakulam, Kerala
-        </div>
+        <a
+          class="map-button"
+          href="https://www.google.com/maps/search/?api=1&query=Riva+Convention+Centre+Thottumugham+Aluva+Kerala"
+          target="_blank"
+          rel="noopener">
+          ⌖ &nbsp; VIEW ON MAP
+        </a>
 
       </div>
     </div>
 
   </section>
 
+  <!-- MAP -->
+
+  <section class="map-section" id="venue-map">
+
+    <div class="eyebrow">FIND YOUR WAY</div>
+    <h2 class="section-title">Our Venue</h2>
+    <div class="gold-line"></div>
+
+    <p class="script-text">
+      We look forward to welcoming you.
+      Find us at the location below.
+    </p>
+
+    <div class="map-card">
+
+      <div class="map-frame">
+        <iframe
+          src="https://maps.google.com/maps?q=Riva%20Convention%20Centre%2C%20Thottumugham%2C%20Aluva%2C%20Kerala&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          title="Riva Convention Centre location map"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <div class="map-details">
+        <h3>Riva Convention Centre</h3>
+        <p>
+          Thottumugham, Aluva<br>
+          Ernakulam, Kerala
+        </p>
+
+        <a
+          class="map-button"
+          href="https://www.google.com/maps/search/?api=1&query=Riva+Convention+Centre+Thottumugham+Aluva+Kerala"
+          target="_blank"
+          rel="noopener">
+          GET DIRECTIONS ↗
+        </a>
+      </div>
+
+    </div>
+  </section>
+
   <!-- COUNTDOWN -->
 
   <section class="invitation-section">
 
-    <div class="eyebrow">
-      COUNTING THE MOMENTS
-    </div>
-
-    <h2 class="section-title">
-      Until We Celebrate
-    </h2>
-
+    <div class="eyebrow">COUNTING THE MOMENTS</div>
+    <h2 class="section-title">Until We Celebrate</h2>
     <div class="gold-line"></div>
 
     <div class="countdown">
@@ -936,31 +890,25 @@ button { font: inherit; cursor: pointer; }
       </div>
 
     </div>
-
   </section>
 
   <!-- RSVP -->
 
   <section class="rsvp-section" id="rsvp">
 
-    <div class="rsvp-heading">
+    <div class="eyebrow">KINDLY RESPOND</div>
+    <h2 class="section-title">RSVP</h2>
 
-      <div class="eyebrow">
-        KINDLY RESPOND
-      </div>
-
-      <h2 class="section-title">RSVP</h2>
-
-      <p class="rsvp-description">
-        Please let us know if you will be joining us,
-        and how many guests are coming with you.
-      </p>
-
-    </div>
+    <p class="rsvp-description">
+      Please let us know if you will be joining us,
+      and how many guests are coming with you.
+    </p>
 
     <form class="rsvp-form" id="rsvpForm">
 
-      <label for="guestName">YOUR NAME</label>
+      <label class="field-label" for="guestName">
+        YOUR NAME
+      </label>
 
       <input
         type="text"
@@ -970,33 +918,23 @@ button { font: inherit; cursor: pointer; }
         required
       >
 
-      <label>WILL YOU ATTEND?</label>
+      <label class="field-label">WILL YOU ATTEND?</label>
 
       <div class="attendance-options">
 
         <label class="attendance-option">
-          <input
-            type="radio"
-            name="attendance"
-            value="Attending"
-            required
-          >
+          <input type="radio" name="attendance" value="Attending" required>
           <span>Joyfully accept</span>
         </label>
 
         <label class="attendance-option">
-          <input
-            type="radio"
-            name="attendance"
-            value="Not Attending"
-            required
-          >
+          <input type="radio" name="attendance" value="Not Attending" required>
           <span>Regretfully decline</span>
         </label>
 
       </div>
 
-      <label for="guestMessage">
+      <label class="field-label" for="guestMessage">
         MESSAGE FOR THE COUPLE (OPTIONAL)
       </label>
 
@@ -1004,8 +942,8 @@ button { font: inherit; cursor: pointer; }
         id="guestMessage"
         name="message"
         rows="4"
-        placeholder="Write your wishes..."
-      ></textarea>
+        placeholder="Write your wishes...">
+      </textarea>
 
       <input type="hidden" name="guests" value="1">
 
@@ -1017,15 +955,13 @@ button { font: inherit; cursor: pointer; }
 
     </form>
 
-    <!-- SUCCESS MESSAGE AFTER RSVP -->
+    <!-- SUCCESS MESSAGE -->
 
-    <div class="success-card" id="successCard">
+    <div id="rsvpSuccess" class="rsvp-success" style="display:none;">
 
-      <div class="success-check">✓</div>
+      <div class="success-icon">✓</div>
 
-      <h2 id="thankYouName">
-        Thank you!
-      </h2>
+      <h2 id="successGuestName">Thank you!</h2>
 
       <p>
         Your reply has been received.
@@ -1037,34 +973,27 @@ button { font: inherit; cursor: pointer; }
 
   </section>
 
-  <!-- FINAL THANK YOU -->
+  <!-- THANK YOU -->
 
   <section class="thank-you">
 
-    <div class="eyebrow">
-      WITH LOVE AND GRATITUDE
-    </div>
-
-    <h2 class="section-title">
-      Thank You
-    </h2>
-
+    <div class="eyebrow">WITH LOVE AND GRATITUDE</div>
+    <h2 class="section-title">Thank You</h2>
     <div class="gold-line"></div>
 
     <p class="script-text">
-      Your presence and blessings
-      will make our day even more special.
+      Your presence and blessings will make
+      our celebration even more special.
     </p>
 
-    <div class="names">
-      Althaf & Ameena
-    </div>
+    <div class="names">Althaf & Ameena</div>
+    <div class="cover-star">✦</div>
 
   </section>
 
 </main>
 
-<!-- BACKGROUND MUSIC -->
+<!-- MUSIC -->
 
 <audio id="weddingMusic" loop preload="auto">
   <source src="./Audio/wedding-music.mp3" type="audio/mpeg">
@@ -1074,9 +1003,7 @@ button { font: inherit; cursor: pointer; }
   class="music-button"
   id="musicButton"
   style="display:none"
-  onclick="toggleMusic()"
-  aria-label="Turn background music on or off"
->
+  onclick="toggleMusic()">
   ♫ Music Off
 </button>
 
@@ -1106,7 +1033,7 @@ function openInvitation() {
   window.scrollTo(0, 0);
 }
 
-/* MUSIC CONTROL */
+/* MUSIC */
 
 function toggleMusic() {
 
@@ -1170,12 +1097,9 @@ rsvpForm.addEventListener("submit", async function(e) {
   const form = this;
   const button = form.querySelector('button[type="submit"]');
   const status = document.getElementById("rsvpStatus");
-  const guestName = document.getElementById("guestName").value.trim();
+  const guestName = form.querySelector('[name="name"]').value.trim();
 
-  if (!guestName) {
-    status.textContent = "Please enter your name.";
-    return;
-  }
+  if (!guestName) return;
 
   button.disabled = true;
   button.textContent = "SENDING...";
@@ -1189,22 +1113,11 @@ rsvpForm.addEventListener("submit", async function(e) {
       mode: "no-cors"
     });
 
-    /*
-      With no-cors, the browser cannot read the Apps Script response.
-      Check your Google Sheet to confirm that the RSVP row was saved.
-    */
-
-    document.getElementById("thankYouName").textContent =
+    document.getElementById("successGuestName").textContent =
       "Thank you, " + guestName + "!";
 
     form.style.display = "none";
-
-    document.getElementById("successCard").classList.add("show");
-
-    document.getElementById("successCard").scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
+    document.getElementById("rsvpSuccess").style.display = "block";
 
   } catch (error) {
 

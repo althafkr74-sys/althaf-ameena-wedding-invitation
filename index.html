@@ -38,9 +38,7 @@ button {
   cursor: pointer;
 }
 
-/* =========================
-   OPENING COVER
-========================= */
+/* OPENING COVER */
 
 .hero {
   min-height: 100vh;
@@ -53,13 +51,18 @@ button {
   text-align: center;
   padding: 30px 20px;
   overflow: hidden;
-
   background:
     linear-gradient(
       rgba(75, 53, 45, 0.38),
       rgba(75, 53, 45, 0.48)
     ),
     url("./Images/Opening-Cover.png") center center / cover no-repeat;
+  animation: coverFade 2s ease both;
+}
+
+@keyframes coverFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .hero-content {
@@ -134,6 +137,8 @@ button {
   transform: translateY(-3px);
 }
 
+/* ANIMATIONS */
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -145,9 +150,7 @@ button {
   }
 }
 
-/* =========================
-   FLOATING FLOWERS
-========================= */
+/* FLOATING FLOWERS */
 
 .petals {
   position: absolute;
@@ -200,21 +203,15 @@ button {
     transform: translateY(-30px) rotate(0deg);
     opacity: 0;
   }
-  15% {
-    opacity: .7;
-  }
-  85% {
-    opacity: .6;
-  }
+  15% { opacity: .7; }
+  85% { opacity: .6; }
   100% {
     transform: translateY(110vh) translateX(70px) rotate(300deg);
     opacity: 0;
   }
 }
 
-/* =========================
-   INVITATION CONTENT
-========================= */
+/* INVITATION CONTENT */
 
 #invitation {
   display: none;
@@ -230,9 +227,7 @@ button {
   to { opacity: 1; }
 }
 
-/* =========================
-   FULL SCREEN COUPLE SECTION
-========================= */
+/* FULL SCREEN COUPLE SECTION */
 
 .couple-section {
   position: relative;
@@ -339,9 +334,7 @@ button {
   color: #f0d8a8;
 }
 
-/* =========================
-   RECEPTION DETAILS
-========================= */
+/* RECEPTION DETAILS */
 
 .section {
   padding: 85px 22px;
@@ -394,9 +387,7 @@ button {
   margin: 18px 0;
 }
 
-/* =========================
-   COUNTDOWN
-========================= */
+/* COUNTDOWN */
 
 .countdown {
   display: flex;
@@ -426,9 +417,87 @@ button {
   letter-spacing: 1px;
 }
 
-/* =========================
-   ENDING
-========================= */
+/* RSVP */
+
+.rsvp-section {
+  padding: 85px 22px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 100% 0%, #f5e4df 0, transparent 35%),
+    var(--cream);
+}
+
+.rsvp-form {
+  max-width: 460px;
+  margin: 35px auto 0;
+  text-align: left;
+  padding: 30px;
+  background: rgba(255,250,243,.8);
+  border: 1px solid #dfceb1;
+}
+
+.rsvp-form label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #80664e;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dfceb1;
+  background: #fff;
+  color: #725d53;
+  font: 14px Montserrat, sans-serif;
+  border-radius: 2px;
+  outline: none;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+  border-color: #b99a62;
+}
+
+.rsvp-form textarea {
+  resize: vertical;
+}
+
+.rsvp-submit {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  background: #a88b66;
+  border: 1px solid #a88b66;
+  color: white;
+  letter-spacing: 2px;
+  font-size: 11px;
+  transition: .3s;
+}
+
+.rsvp-submit:hover {
+  background: #80664e;
+}
+
+.rsvp-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#rsvpStatus {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+/* ENDING */
 
 .ending {
   padding: 95px 20px;
@@ -443,9 +512,7 @@ button {
   line-height: 1.8;
 }
 
-/* =========================
-   MUSIC BUTTON
-========================= */
+/* MUSIC BUTTON */
 
 .music {
   position: fixed;
@@ -461,12 +528,9 @@ button {
   box-shadow: 0 4px 15px #00000015;
 }
 
-/* =========================
-   MOBILE RESPONSIVE
-========================= */
+/* MOBILE RESPONSIVE */
 
 @media(max-width: 600px) {
-
   .hero {
     padding: 25px 18px;
     background-position: center center;
@@ -513,7 +577,8 @@ button {
     font-size: 17px;
   }
 
-  .section {
+  .section,
+  .rsvp-section {
     padding: 70px 18px;
   }
 
@@ -527,6 +592,10 @@ button {
 
   .ending p {
     font-size: 19px;
+  }
+
+  .rsvp-form {
+    padding: 22px 17px;
   }
 }
 
@@ -700,6 +769,69 @@ button {
 
   </section>
 
+  <!-- RSVP SECTION -->
+
+  <section class="rsvp-section" id="rsvp">
+
+    <div class="small">
+      We would love to celebrate with you
+    </div>
+
+    <h2 class="section-title">
+      RSVP
+    </h2>
+
+    <div class="rule"></div>
+
+    <p class="invite-text">
+      Kindly confirm your presence.
+    </p>
+
+    <form class="rsvp-form" id="rsvpForm">
+
+      <label for="guestName">GUEST NAME</label>
+      <input
+        type="text"
+        id="guestName"
+        name="name"
+        placeholder="Enter your name"
+        required
+      >
+
+      <label for="attendance">WILL YOU ATTEND?</label>
+      <select id="attendance" name="attendance" required>
+        <option value="">Select an option</option>
+        <option value="Attending">Joyfully Accept</option>
+        <option value="Not Attending">Regretfully Decline</option>
+      </select>
+
+      <label for="guests">NUMBER OF GUESTS</label>
+      <select id="guests" name="guests" required>
+        <option value="1">1 Guest</option>
+        <option value="2">2 Guests</option>
+        <option value="3">3 Guests</option>
+        <option value="4">4 Guests</option>
+        <option value="5">5 Guests</option>
+      </select>
+
+      <label for="message">MESSAGE (OPTIONAL)</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="3"
+        placeholder="Your wishes..."
+      ></textarea>
+
+      <button type="submit" class="rsvp-submit">
+        SUBMIT RSVP
+      </button>
+
+      <p id="rsvpStatus" role="status" aria-live="polite"></p>
+
+    </form>
+
+  </section>
+
   <!-- THANK YOU -->
 
   <section class="ending">
@@ -745,9 +877,7 @@ button {
 
 <script>
 
-/* =========================
-   MUSIC CONTROL
-========================= */
+/* MUSIC CONTROL */
 
 const music = document.getElementById("weddingMusic");
 const musicButton = document.getElementById("musicButton");
@@ -789,9 +919,7 @@ function toggleMusic() {
   }
 }
 
-/* =========================
-   LIVE COUNTDOWN
-========================= */
+/* LIVE COUNTDOWN */
 
 function updateCountdown() {
 
@@ -831,6 +959,51 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+/* GOOGLE SHEETS RSVP */
+
+const RSVP_URL = "https://script.google.com/macros/s/AKfycbwyjgXI_EGHEqwC6KyPcnHf5RKtM8DgUyQu0Zy2drjdgm13lZxn5yHdSUf-xpwZPphdiA/exec";
+
+const rsvpForm = document.getElementById("rsvpForm");
+
+rsvpForm.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const form = this;
+  const button = form.querySelector('button[type="submit"]');
+  const status = document.getElementById("rsvpStatus");
+
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
+  status.textContent = "Please wait...";
+
+  try {
+
+    await fetch(RSVP_URL, {
+      method: "POST",
+      body: new URLSearchParams(new FormData(form)),
+      mode: "no-cors"
+    });
+
+    status.textContent =
+      "Your RSVP request has been sent. Thank you!";
+
+    form.reset();
+
+  } catch (error) {
+
+    status.textContent =
+      "Unable to send your RSVP. Please try again.";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "SUBMIT RSVP";
+
+  }
+
+});
 
 </script>
 

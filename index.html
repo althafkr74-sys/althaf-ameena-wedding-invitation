@@ -224,7 +224,9 @@ h1 {
 <section class="hero" id="cover">
   <div class="card">
     <div class="small">The Wedding Of</div>
-    <h1>Ameena <span class="amp">&</span> Althaf</h1>
+
+    <h1>Althaf <span class="amp">&</span> Ameena</h1>
+
     <div class="rule"></div>
 
     <img class="cover-photo"
@@ -234,6 +236,7 @@ h1 {
     <button class="open-btn" onclick="openInvitation()">
       Tap to Open ✦
     </button>
+
     <p class="small" style="margin-top:20px">
       A day to remember
     </p>
@@ -244,14 +247,18 @@ h1 {
 
   <section class="section">
     <div class="small">A beautiful beginning</div>
+
     <div class="names">
       Althaf <span class="amp">&</span> Ameena
     </div>
+
     <div class="rule"></div>
 
     <div class="photo-frame">
-      <img src="./Images/inside-image.webp"
-           alt="Althaf and Ameena">
+      <img
+        src="./Images/inside-image.webp"
+        alt="Althaf and Ameena"
+      >
     </div>
 
     <p class="invite-text">
@@ -261,8 +268,10 @@ h1 {
   </section>
 
   <section class="section" style="background:#f4ece3">
-    <div class="small">Please join us for the</div>
+    <div class="small">You are cordially invited to celebrate</div>
+
     <h2 class="section-title">Wedding Reception</h2>
+
     <div class="rule"></div>
 
     <div class="details">
@@ -283,32 +292,44 @@ h1 {
 
   <section class="section">
     <div class="small">Counting the moments</div>
+
     <h2 class="section-title">Until We Celebrate</h2>
 
     <div class="countdown">
       <div class="time-box">
-        <strong id="days">00</strong><small>DAYS</small>
+        <strong id="days">00</strong>
+        <small>DAYS</small>
       </div>
+
       <div class="time-box">
-        <strong id="hours">00</strong><small>HOURS</small>
+        <strong id="hours">00</strong>
+        <small>HOURS</small>
       </div>
+
       <div class="time-box">
-        <strong id="minutes">00</strong><small>MINUTES</small>
+        <strong id="minutes">00</strong>
+        <small>MINUTES</small>
       </div>
+
       <div class="time-box">
-        <strong id="seconds">00</strong><small>SECONDS</small>
+        <strong id="seconds">00</strong>
+        <small>SECONDS</small>
       </div>
     </div>
   </section>
 
   <section class="ending">
     <div class="small">With love and gratitude</div>
+
     <h2 class="section-title">Thank You</h2>
+
     <p>
       Your presence and blessings<br>
       will make our day even more special.
     </p>
+
     <div class="rule"></div>
+
     <div class="names" style="font-size:43px">
       Althaf & Ameena
     </div>
@@ -335,6 +356,7 @@ function openInvitation() {
   musicButton.style.display = "block";
 
   music.volume = 0.25;
+
   music.play().then(() => {
     musicButton.textContent = "♫ Music On";
   }).catch(() => {

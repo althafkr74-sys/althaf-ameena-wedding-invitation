@@ -4,319 +4,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Althaf & Ameena | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream: #fbf7ef;
-  --gold: #b99a62;
-  --ink: #55483f;
-  --rose: #e8d8cc;
+  --cream:#fbf7ef;
+  --rose:#d9b9ae;
+  --gold:#b99a62;
+  --ink:#55483f;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: Montserrat, sans-serif;
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Montserrat,sans-serif;
 }
-
-button {
-  font: inherit;
-}
-
-/* OPENING COVER */
+button { font:inherit; cursor:pointer; }
 
 .hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 35px 22px;
-  background:
-    radial-gradient(circle at 50% 30%, #fffdf8, #eadbce 100%);
-  position: relative;
-  overflow: hidden;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px 22px;
+  background:radial-gradient(circle at center,#fffdf8,#f2e8dc);
 }
-
 .card {
-  width: min(440px, 100%);
-  min-height: 590px;
-  padding: 45px 25px;
-  text-align: center;
-  border: 1px solid var(--gold);
-  outline: 1px solid #c3a66e66;
-  outline-offset: 7px;
-  background: linear-gradient(145deg, #fffdf8, #f6eee5);
-  box-shadow: 0 25px 70px #78624b20;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-  transition: transform 1s, opacity 1s;
+  width:min(440px,100%);
+  min-height:650px;
+  padding:30px;
+  text-align:center;
+  border:1px solid var(--gold);
+  outline:1px solid #c3a66e66;
+  outline-offset:7px;
+  background:#fffaf3;
+  box-shadow:0 25px 70px #78624b20;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
 }
-
-.card.opening {
-  transform: scale(.85) rotateY(90deg);
-  opacity: 0;
+.cover-photo {
+  width:100%;
+  max-height:340px;
+  object-fit:cover;
+  margin:25px 0;
 }
-
-.ornament {
-  color: var(--gold);
-  font-size: 27px;
-  margin-bottom: 28px;
-}
-
 .small {
-  font-size: 10px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #9b8268;
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#9b8268;
 }
-
 h1 {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 65px;
-  font-weight: 500;
-  line-height: 1;
-  margin: 24px 0;
-  color: #79604d;
+  font-family:"Cormorant Garamond",serif;
+  font-size:58px;
+  font-weight:500;
+  line-height:1;
+  margin:20px 0;
+  color:#79604d;
 }
-
 .amp {
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: 30px;
-  color: var(--gold);
-  display: block;
-  margin: 10px;
+  color:var(--gold);
+  font-style:italic;
 }
-
 .invite-text {
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: 19px;
-  line-height: 1.7;
-  margin: 20px 0 32px;
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+  font-size:19px;
+  line-height:1.7;
+  margin:20px 0 28px;
 }
-
 .open-btn {
-  background: #a98b61;
-  color: white;
-  border: 0;
-  padding: 15px 30px;
-  letter-spacing: 2px;
-  font-size: 10px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: .3s;
+  background:#a98b61;
+  color:white;
+  border:0;
+  padding:15px 30px;
+  letter-spacing:2px;
+  font-size:11px;
+  text-transform:uppercase;
 }
+.open-btn:hover { background:#806746; }
 
-.open-btn:hover {
-  background: #806746;
-  transform: translateY(-2px);
-}
-
-/* MAIN INVITATION */
-
-#invitation {
-  display: none;
-}
-
+#invitation { display:none; }
 #invitation.show {
-  display: block;
-  animation: fadeIn 1.2s ease;
+  display:block;
+  animation:fadeIn 1.2s ease;
 }
-
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:none; }
 }
-
 .section {
-  padding: 85px 22px;
-  text-align: center;
+  padding:85px 22px;
+  text-align:center;
 }
-
 .section-title {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 43px;
-  font-weight: 500;
-  color: #80664e;
-  margin: 12px 0;
+  font-family:"Cormorant Garamond",serif;
+  font-size:43px;
+  font-weight:500;
+  color:#80664e;
+  margin:12px 0;
 }
-
 .rule {
-  width: 65px;
-  height: 1px;
-  background: var(--gold);
-  margin: 22px auto;
+  width:65px;
+  height:1px;
+  background:var(--gold);
+  margin:22px auto;
 }
-
-/* COUPLE PHOTO */
-
-.photo-frame {
-  width: min(420px, 100%);
-  height: 470px;
-  margin: 35px auto;
-  background: var(--rose);
-  border: 9px solid #fffaf2;
-  outline: 1px solid var(--gold);
-  box-shadow: 0 18px 50px #80664e20;
-  overflow: hidden;
-}
-
-.photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .names {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 55px;
-  color: #80664e;
-  line-height: 1.1;
+  font-family:"Cormorant Garamond",serif;
+  font-size:55px;
+  color:#80664e;
+  line-height:1.1;
 }
-
-/* EVENT DETAILS */
-
+.photo-frame {
+  width:min(420px,100%);
+  height:470px;
+  margin:35px auto;
+  background:#e9dcd0;
+  border:9px solid #fffaf2;
+  outline:1px solid var(--gold);
+  box-shadow:0 18px 50px #80664e20;
+  overflow:hidden;
+}
+.photo-frame img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
 .details {
-  max-width: 520px;
-  margin: 30px auto;
-  padding: 38px 20px;
-  border-top: 1px solid var(--gold);
-  border-bottom: 1px solid var(--gold);
+  max-width:520px;
+  margin:30px auto;
+  padding:38px 20px;
+  border-top:1px solid var(--gold);
+  border-bottom:1px solid var(--gold);
 }
-
 .details p {
-  line-height: 2;
-  font-size: 14px;
+  line-height:2;
+  font-size:14px;
 }
-
 .date {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 35px;
-  color: #92734f;
-  margin: 18px 0;
+  font-family:"Cormorant Garamond",serif;
+  font-size:35px;
+  color:#92734f;
+  margin:18px 0;
 }
-
-/* COUNTDOWN */
-
 .countdown {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 35px auto;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:35px auto;
 }
-
 .time-box {
-  min-width: 70px;
-  padding: 15px 10px;
-  background: #fffaf3;
-  border: 1px solid #dfceb1;
+  min-width:70px;
+  padding:15px 10px;
+  background:#fffaf3;
+  border:1px solid #dfceb1;
 }
-
 .time-box strong {
-  display: block;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 30px;
-  font-weight: 500;
-  color: #80664e;
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:30px;
+  font-weight:500;
+  color:#80664e;
 }
-
 .time-box small {
-  font-size: 9px;
-  letter-spacing: 1px;
+  font-size:9px;
+  letter-spacing:1px;
 }
-
-/* ENDING */
-
 .ending {
-  padding: 95px 20px;
-  text-align: center;
-  background: #eee3d8;
+  padding:95px 20px;
+  text-align:center;
+  background:#eee3d8;
 }
-
 .ending p {
-  font-family: "Playfair Display", serif;
-  font-size: 22px;
-  font-style: italic;
-  line-height: 1.8;
+  font-family:"Playfair Display",serif;
+  font-size:22px;
+  font-style:italic;
+  line-height:1.8;
 }
-
-/* MUSIC BUTTON */
-
 .music {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 5;
-  border: 1px solid var(--gold);
-  background: #fffaf0;
-  color: #80664e;
-  padding: 12px 16px;
-  border-radius: 30px;
-  font-size: 11px;
-  cursor: pointer;
-  box-shadow: 0 4px 15px #00000015;
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:5;
+  border:1px solid var(--gold);
+  background:#fffaf0;
+  color:#80664e;
+  padding:12px 16px;
+  border-radius:30px;
+  font-size:11px;
 }
-
-/* MOBILE */
-
-@media(max-width: 480px) {
-  .card {
-    min-height: 540px;
-    padding: 35px 20px;
-  }
-
-  h1 {
-    font-size: 57px;
-  }
-
-  .section {
-    padding: 70px 18px;
-  }
-
-  .photo-frame {
-    height: 390px;
-  }
-
-  .names {
-    font-size: 46px;
-  }
-
-  .date {
-    font-size: 29px;
-  }
+@media(max-width:480px) {
+  .card { min-height:570px; padding:25px 18px; }
+  h1 { font-size:48px; }
+  .section { padding:70px 18px; }
+  .photo-frame { height:390px; }
+  .names { font-size:46px; }
 }
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition: none !important;
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
   }
 }
 </style>
@@ -324,305 +221,162 @@ h1 {
 
 <body>
 
-<!-- OPENING COVER -->
-
 <section class="hero" id="cover">
-
-  <div class="card" id="coverCard">
-
-    <div class="ornament">✦</div>
-
-    <div class="small">
-      Together with our families
-    </div>
-
-    <h1>
-      Althaf
-      <span class="amp">&</span>
-      Ameena
-    </h1>
-
+  <div class="card">
+    <div class="small">The Wedding Of</div>
+    <h1>Ameena <span class="amp">&</span> Althaf</h1>
     <div class="rule"></div>
 
-    <p class="invite-text">
-      With love and gratitude,<br>
-      we invite you to celebrate<br>
-      our special day.
-    </p>
+    <img class="cover-photo"
+         src="./Images/Opening-Cover.png"
+         alt="Wedding invitation cover">
 
     <button class="open-btn" onclick="openInvitation()">
-      Open Invitation ✦
+      Tap to Open ✦
     </button>
-
-    <p class="small" style="margin-top:25px">
+    <p class="small" style="margin-top:20px">
       A day to remember
     </p>
-
   </div>
 </section>
 
-
-<!-- INVITATION CONTENT -->
-
 <main id="invitation">
 
-  <!-- COUPLE SECTION -->
-
   <section class="section">
-
-    <div class="small">
-      A beautiful beginning
-    </div>
-
+    <div class="small">A beautiful beginning</div>
     <div class="names">
-      Althaf <span style="color:#b99a62">&</span> Ameena
+      Althaf <span class="amp">&</span> Ameena
     </div>
-
     <div class="rule"></div>
 
     <div class="photo-frame">
-
-      <img
-        src="Images/inside-image.webp"
-        alt="Althaf and Ameena"
-      >
-
+      <img src="./Images/inside-image.webp"
+           alt="Althaf and Ameena">
     </div>
 
     <p class="invite-text">
       Two hearts, one beautiful journey.<br>
       We would be honoured by your presence.
     </p>
-
   </section>
 
+  <section class="section" style="background:#f4ece3">
+    <div class="small">Please join us for the</div>
+    <h2 class="section-title">Wedding Reception</h2>
+    <div class="rule"></div>
 
-  <!-- RECEPTION DETAILS -->
+    <div class="details">
+      <div class="date">Sunday, 10 January 2027</div>
 
- 
-<section class="section" style="background:#f4ece3">
+      <p>
+        <strong>TIME</strong><br>
+        6:00 PM – 9:00 PM
+      </p>
 
-  <div class="small">
-    Together with our families
-  </div>
-
-  <h2 class="section-title">
-    Wedding Reception
-  </h2>
-
-  <div class="rule"></div>
-
-  <p class="invite-text">
-    We warmly invite you to join us<br>
-    and celebrate this beautiful beginning<br>
-    with your presence and blessings.
-  </p>
-
-  <div class="details">
-
-    <div class="date">
-      Sunday, 10 January 2027
+      <p>
+        <strong>VENUE</strong><br>
+        Riva Convention Centre<br>
+        Thottumugham
+      </p>
     </div>
-
-    <p>
-      <strong>TIME</strong><br>
-      6:00 PM – 9:00 PM
-    </p>
-
-    <p>
-      <strong>VENUE</strong><br>
-      Riva Convention Centre<br>
-      Thottumugham
-    </p>
-
-  </div>
-
-</section>
-
-
-
-  <!-- COUNTDOWN -->
+  </section>
 
   <section class="section">
-
-    <div class="small">
-      Counting the moments
-    </div>
-
-    <h2 class="section-title">
-      Until We Celebrate
-    </h2>
+    <div class="small">Counting the moments</div>
+    <h2 class="section-title">Until We Celebrate</h2>
 
     <div class="countdown">
-
       <div class="time-box">
-        <strong id="days">00</strong>
-        <small>DAYS</small>
+        <strong id="days">00</strong><small>DAYS</small>
       </div>
-
       <div class="time-box">
-        <strong id="hours">00</strong>
-        <small>HOURS</small>
+        <strong id="hours">00</strong><small>HOURS</small>
       </div>
-
       <div class="time-box">
-        <strong id="minutes">00</strong>
-        <small>MINUTES</small>
+        <strong id="minutes">00</strong><small>MINUTES</small>
       </div>
-
       <div class="time-box">
-        <strong id="seconds">00</strong>
-        <small>SECONDS</small>
+        <strong id="seconds">00</strong><small>SECONDS</small>
       </div>
-
     </div>
-
   </section>
 
-
-  <!-- ENDING -->
-
   <section class="ending">
-
-    <div class="ornament">✦</div>
-
-    <h2 class="section-title">
-      With Love & Gratitude
-    </h2>
-
+    <div class="small">With love and gratitude</div>
+    <h2 class="section-title">Thank You</h2>
     <p>
       Your presence and blessings<br>
       will make our day even more special.
     </p>
-
     <div class="rule"></div>
-
     <div class="names" style="font-size:43px">
       Althaf & Ameena
     </div>
-
   </section>
 
 </main>
 
-
-<!-- BACKGROUND MUSIC -->
-
-<audio id="weddingMusic" loop preload="none">
-  <source src="Audio/wedding-music.mp3" type="audio/mpeg">
+<audio id="weddingMusic" loop preload="auto">
+  <source src="./Audio/wedding-music.mp3" type="audio/mpeg">
 </audio>
 
-<button
-  class="music"
-  id="musicButton"
-  style="display:none"
-  onclick="toggleMusic()"
->
+<button class="music" id="musicButton"
+        style="display:none" onclick="toggleMusic()">
   ♫ Music Off
 </button>
 
-
 <script>
+const music = document.getElementById("weddingMusic");
+const musicButton = document.getElementById("musicButton");
 
-/* OPEN INVITATION */
-
-async function openInvitation() {
-
-  const coverCard = document.getElementById("coverCard");
-
-  coverCard.classList.add("opening");
-
-  setTimeout(() => {
-
-    document.getElementById("cover").style.display = "none";
-
-    document.getElementById("invitation").classList.add("show");
-
-    document.getElementById("musicButton").style.display = "block";
-
-    window.scrollTo(0, 0);
-
-  }, 700);
-
-  const music = document.getElementById("weddingMusic");
+function openInvitation() {
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("invitation").classList.add("show");
+  musicButton.style.display = "block";
 
   music.volume = 0.25;
+  music.play().then(() => {
+    musicButton.textContent = "♫ Music On";
+  }).catch(() => {
+    musicButton.textContent = "♫ Music Off";
+  });
 
-  try {
-    await music.play();
-    document.getElementById("musicButton").textContent = "♫ Music On";
-  } catch (error) {
-    document.getElementById("musicButton").textContent = "♫ Music Off";
-  }
-
+  window.scrollTo(0, 0);
 }
 
-
-/* MUSIC ON / OFF */
-
-async function toggleMusic() {
-
-  const music = document.getElementById("weddingMusic");
-
-  const button = document.getElementById("musicButton");
-
+function toggleMusic() {
   if (music.paused) {
-
-    try {
-      await music.play();
-      button.textContent = "♫ Music On";
-    } catch (error) {
-      button.textContent = "♫ Music Off";
-    }
-
+    music.play().then(() => {
+      musicButton.textContent = "♫ Music On";
+    }).catch(() => {
+      musicButton.textContent = "♫ Music Off";
+    });
   } else {
-
     music.pause();
-    button.textContent = "♫ Music Off";
-
+    musicButton.textContent = "♫ Music Off";
   }
-
 }
-
-
-/* LIVE COUNTDOWN */
 
 function updateCountdown() {
-
-  const target = new Date(
-    "2027-01-10T18:00:00+05:30"
-  ).getTime();
-
+  const target = new Date("2027-01-10T18:00:00+05:30").getTime();
   const now = Date.now();
-
-  let diff = Math.max(0, target - now);
-
-  const d = Math.floor(diff / 86400000);
-
-  const h = Math.floor((diff % 86400000) / 3600000);
-
-  const m = Math.floor((diff % 3600000) / 60000);
-
-  const s = Math.floor((diff % 60000) / 1000);
+  const diff = Math.max(0, target - now);
 
   document.getElementById("days").textContent =
-    String(d).padStart(2, "0");
+    String(Math.floor(diff / 86400000)).padStart(2, "0");
 
   document.getElementById("hours").textContent =
-    String(h).padStart(2, "0");
+    String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
 
   document.getElementById("minutes").textContent =
-    String(m).padStart(2, "0");
+    String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
 
   document.getElementById("seconds").textContent =
-    String(s).padStart(2, "0");
-
+    String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
 }
 
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
-
 </script>
 
 </body>

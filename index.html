@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f4e9dc">
+<meta name="theme-color" content="#eaf2f8">
 
 <title>Althaf & Ameena | Wedding Reception</title>
 
@@ -12,11 +12,13 @@
 
 <style>
 :root {
-  --cream: #f7efe5;
-  --blush: #ead8ce;
+  --blue: #eaf2f8;
+  --blue-light: #f4f8fb;
+  --blue-deep: #dce9f2;
   --gold: #bd9b61;
-  --dark: #49382e;
-  --muted: #806c5b;
+  --gold-light: #dfcda5;
+  --dark: #354653;
+  --muted: #718493;
 }
 
 * {
@@ -29,7 +31,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--cream);
+  background: var(--blue);
   color: var(--dark);
   font-family: Montserrat, sans-serif;
 }
@@ -63,7 +65,7 @@ button {
   inset: 0;
   z-index: -2;
   background:
-    url("./Images/inside-image.webp")
+    url("./Images/Opening-Cover-New.png")
     center center / cover no-repeat;
   animation: coverZoom 12s ease-in-out infinite alternate;
 }
@@ -73,18 +75,17 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(48, 34, 27, .35),
-      rgba(48, 34, 27, .15),
-      rgba(48, 34, 27, .55)
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(48, 34, 27, .32),
+    rgba(48, 34, 27, .12),
+    rgba(48, 34, 27, .48)
+  );
 }
 
 @keyframes coverZoom {
   from { transform: scale(1); }
-  to { transform: scale(1.09); }
+  to { transform: scale(1.08); }
 }
 
 .cover-content {
@@ -177,7 +178,7 @@ button {
   }
 }
 
-/* COVER PETALS */
+/* COVER FLOWERS */
 
 .cover-petals,
 .inside-petals {
@@ -226,6 +227,7 @@ button {
   display: none;
   position: relative;
   overflow: hidden;
+  background: var(--blue);
 }
 
 #invitation.show {
@@ -240,8 +242,8 @@ button {
 }
 
 .inside-petals span {
-  color: #b99a71;
-  opacity: .48;
+  color: #a9bac5;
+  opacity: .65;
 }
 
 .inside-petals span:nth-child(1) { left: 5%; font-size: 16px; animation-duration: 15s; }
@@ -260,15 +262,15 @@ button {
   padding: 95px 20px;
   text-align: center;
   background:
-    radial-gradient(circle at 0% 0%, #f3e2d8, transparent 40%),
-    radial-gradient(circle at 100% 100%, #f1e3d6, transparent 40%),
-    var(--cream);
+    radial-gradient(circle at 0% 0%, #f8fbfd, transparent 40%),
+    radial-gradient(circle at 100% 100%, #dceaf3, transparent 45%),
+    var(--blue);
 }
 
 .eyebrow {
   font-size: 10px;
   letter-spacing: 5px;
-  color: #987c59;
+  color: #8c7958;
   text-transform: uppercase;
 }
 
@@ -276,7 +278,7 @@ button {
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(39px, 6vw, 54px);
   font-weight: 400;
-  color: #594337;
+  color: #3d5262;
   margin: 20px 0;
 }
 
@@ -292,12 +294,12 @@ button {
   font-style: italic;
   font-size: 19px;
   line-height: 1.9;
-  color: #806c5b;
+  color: #718493;
   max-width: 540px;
   margin: auto;
 }
 
-/* COUPLE PHOTO INSIDE */
+/* COUPLE PHOTO */
 
 .couple-photo {
   position: relative;
@@ -322,12 +324,12 @@ button {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(45,30,25,.08),
-    rgba(45,30,25,.30)
+    rgba(45,60,70,.05),
+    rgba(45,60,70,.22)
   );
 }
 
-/* DETAILS */
+/* EVENT DETAILS */
 
 .details-card {
   max-width: 570px;
@@ -355,7 +357,7 @@ button {
   font-family: "Playfair Display", serif;
   font-size: 17px;
   line-height: 1.9;
-  color: #6c5749;
+  color: #617584;
   margin-top: 10px;
 }
 
@@ -372,8 +374,8 @@ button {
 .time-box {
   width: 85px;
   padding: 16px 8px;
-  background: rgba(255,250,244,.7);
-  border: 1px solid #dfcda9;
+  background: rgba(255,255,255,.65);
+  border: 1px solid #d6c49a;
 }
 
 .time-box strong {
@@ -391,7 +393,7 @@ button {
 }
 
 /* =========================
-   RSVP
+   RSVP - REFERENCE STYLE
 ========================= */
 
 .rsvp-section {
@@ -400,13 +402,13 @@ button {
   padding: 90px 20px;
   text-align: center;
   background:
-    radial-gradient(circle at 20% 20%, #f7ead0, transparent 45%),
-    linear-gradient(135deg, #f8efd9, #f4e8ce);
+    radial-gradient(circle at 20% 20%, #f8fbfd, transparent 45%),
+    linear-gradient(135deg, #eaf2f8, #dceaf3);
 }
 
 .rsvp-heading .section-title {
   font-size: 49px;
-  color: #35291f;
+  color: #354653;
 }
 
 .rsvp-description {
@@ -416,7 +418,7 @@ button {
   font-size: 18px;
   font-style: italic;
   line-height: 1.8;
-  color: #75624d;
+  color: #718493;
 }
 
 .rsvp-form {
@@ -424,10 +426,11 @@ button {
   margin: auto;
   padding: 48px 45px;
   text-align: left;
-  background: rgba(255,250,239,.5);
+  background: rgba(255,255,255,.42);
   border: 1px solid #d6c49a;
   border-radius: 35px;
-  box-shadow: 0 15px 35px rgba(90,70,35,.08);
+  box-shadow: 0 15px 35px rgba(75,100,120,.09);
+  backdrop-filter: blur(5px);
 }
 
 .rsvp-form > label {
@@ -445,8 +448,8 @@ button {
   margin-bottom: 35px;
   border: 1px solid #d6c49a;
   border-radius: 30px;
-  background: rgba(255,250,239,.45);
-  color: #5f5040;
+  background: rgba(255,255,255,.35);
+  color: #526675;
   font-family: Montserrat, sans-serif;
   font-size: 14px;
   outline: none;
@@ -461,6 +464,7 @@ button {
 .rsvp-form input:focus,
 .rsvp-form textarea:focus {
   border-color: #a88b52;
+  box-shadow: 0 0 0 3px rgba(189,155,97,.10);
 }
 
 .attendance-options {
@@ -488,7 +492,7 @@ button {
   padding: 12px 10px;
   border: 1px solid #d6c49a;
   border-radius: 35px;
-  color: #695943;
+  color: #617584;
   font-size: 13px;
   text-align: center;
   transition: .3s;
@@ -534,6 +538,7 @@ button {
   font-size: 12px;
   line-height: 1.7;
   margin-top: 20px;
+  color: #526675;
 }
 
 /* THANK YOU */
@@ -543,7 +548,7 @@ button {
   z-index: 1;
   padding: 100px 20px;
   text-align: center;
-  background: #eee0d7;
+  background: #dceaf3;
 }
 
 .thank-you .names {
@@ -561,8 +566,8 @@ button {
   bottom: 18px;
   z-index: 10;
   border: 1px solid #c8ac79;
-  background: #fffaf0;
-  color: #80664e;
+  background: #f7fbfd;
+  color: #617584;
   padding: 13px 17px;
   border-radius: 30px;
   font-size: 11px;
@@ -687,11 +692,11 @@ button {
 
 </section>
 
-<!-- INVITATION -->
+<!-- INVITATION CONTENT -->
 
 <main id="invitation">
 
-  <!-- FALLING FLOWERS THROUGHOUT INSIDE PAGE -->
+  <!-- FALLING FLOWERS -->
 
   <div class="inside-petals" aria-hidden="true">
     <span>✿</span>
@@ -731,7 +736,7 @@ button {
 
   <section class="couple-photo">
     <img
-      src="./Images/inside-image.webp"
+      src="./Images/inside-image.png"
       alt="Althaf and Ameena"
     >
   </section>
@@ -848,6 +853,7 @@ button {
         type="text"
         id="guestName"
         name="name"
+        placeholder="Enter your name"
         required
       >
 
@@ -887,6 +893,7 @@ button {
         id="guestMessage"
         name="message"
         rows="4"
+        placeholder="Write your wishes..."
       ></textarea>
 
       <input
@@ -938,7 +945,7 @@ button {
 
 </main>
 
-<!-- MUSIC -->
+<!-- BACKGROUND MUSIC -->
 
 <audio id="weddingMusic" loop preload="auto">
   <source src="./Audio/wedding-music.mp3" type="audio/mpeg">

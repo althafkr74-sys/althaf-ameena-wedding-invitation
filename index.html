@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#eaf3fa">
+
 <title>Althaf & Ameena | Wedding Reception</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -145,6 +146,7 @@ body {
   color: white;
   font-size: 10px;
   letter-spacing: 5px;
+  cursor: pointer;
   transition: .4s;
 }
 
@@ -156,8 +158,14 @@ body {
 /* ANIMATIONS */
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* INVITATION */
@@ -235,7 +243,7 @@ body {
   display: block;
 }
 
-/* DETAILS */
+/* EVENT DETAILS */
 
 .details-card {
   max-width: 570px;
@@ -265,6 +273,70 @@ body {
   line-height: 1.9;
   color: #617889;
   margin-top: 10px;
+}
+
+/* VENUE MAP */
+
+.map-card {
+  max-width: 760px;
+  margin: 45px auto 0;
+  padding: 14px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid #c5d5df;
+  border-radius: 28px;
+  box-shadow: 0 15px 35px rgba(75,100,120,.09);
+}
+
+.map-frame {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 350px;
+  border: 0;
+}
+
+.map-details {
+  padding: 25px 15px 20px;
+  text-align: center;
+}
+
+.map-details h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: #354958;
+  margin: 5px 0 10px;
+}
+
+.map-details p {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #718697;
+  line-height: 1.8;
+}
+
+.map-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 16px 30px;
+  border: 1px solid #9eb5c5;
+  border-radius: 35px;
+  background: #d1e2ed;
+  color: #354958;
+  text-decoration: none;
+  font-family: Montserrat, sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  transition: .3s;
+}
+
+.map-button:hover {
+  background: #bdd3e1;
+  transform: translateY(-2px);
 }
 
 /* COUNTDOWN */
@@ -423,6 +495,7 @@ body {
   color: #354958;
   font-size: 11px;
   letter-spacing: 5px;
+  cursor: pointer;
   transition: .3s;
 }
 
@@ -444,7 +517,7 @@ body {
   color: #526675;
 }
 
-/* THANK YOU CARD */
+/* RSVP SUCCESS CARD */
 
 .rsvp-success {
   max-width: 560px;
@@ -516,7 +589,7 @@ body {
   margin-top: 30px;
 }
 
-/* FALLING LIGHT BLUE FLOWERS */
+/* FALLING BLUE FLOWERS */
 
 .flower-layer {
   position: absolute;
@@ -537,31 +610,65 @@ body {
 }
 
 .flower-layer span:nth-child(1) {
-  left: 5%; font-size: 19px; animation-duration: 13s;
+  left: 5%;
+  font-size: 19px;
+  animation-duration: 13s;
 }
+
 .flower-layer span:nth-child(2) {
-  left: 15%; font-size: 15px; animation-duration: 17s; animation-delay: 2s;
+  left: 15%;
+  font-size: 15px;
+  animation-duration: 17s;
+  animation-delay: 2s;
 }
+
 .flower-layer span:nth-child(3) {
-  left: 27%; font-size: 22px; animation-duration: 15s; animation-delay: 4s;
+  left: 27%;
+  font-size: 22px;
+  animation-duration: 15s;
+  animation-delay: 4s;
 }
+
 .flower-layer span:nth-child(4) {
-  left: 39%; font-size: 17px; animation-duration: 19s; animation-delay: 1s;
+  left: 39%;
+  font-size: 17px;
+  animation-duration: 19s;
+  animation-delay: 1s;
 }
+
 .flower-layer span:nth-child(5) {
-  left: 51%; font-size: 20px; animation-duration: 14s; animation-delay: 5s;
+  left: 51%;
+  font-size: 20px;
+  animation-duration: 14s;
+  animation-delay: 5s;
 }
+
 .flower-layer span:nth-child(6) {
-  left: 63%; font-size: 16px; animation-duration: 18s; animation-delay: 3s;
+  left: 63%;
+  font-size: 16px;
+  animation-duration: 18s;
+  animation-delay: 3s;
 }
+
 .flower-layer span:nth-child(7) {
-  left: 75%; font-size: 23px; animation-duration: 16s; animation-delay: 6s;
+  left: 75%;
+  font-size: 23px;
+  animation-duration: 16s;
+  animation-delay: 6s;
 }
+
 .flower-layer span:nth-child(8) {
-  left: 87%; font-size: 18px; animation-duration: 20s; animation-delay: 2s;
+  left: 87%;
+  font-size: 18px;
+  animation-duration: 20s;
+  animation-delay: 2s;
 }
+
 .flower-layer span:nth-child(9) {
-  left: 96%; font-size: 15px; animation-duration: 15s; animation-delay: 4s;
+  left: 96%;
+  font-size: 15px;
+  animation-duration: 15s;
+  animation-delay: 4s;
 }
 
 @keyframes flowerFall {
@@ -569,17 +676,22 @@ body {
     transform: translate3d(0,-60px,0) rotate(0deg);
     opacity: 0;
   }
-  12% { opacity: .7; }
+
+  12% {
+    opacity: .7;
+  }
+
   50% {
     transform: translate3d(45px,50vh,0) rotate(180deg);
   }
+
   100% {
     transform: translate3d(-30px,110vh,0) rotate(360deg);
     opacity: 0;
   }
 }
 
-/* MUSIC */
+/* MUSIC BUTTON */
 
 .music-button {
   position: fixed;
@@ -592,12 +704,14 @@ body {
   padding: 13px 17px;
   border-radius: 30px;
   font-size: 11px;
+  cursor: pointer;
   box-shadow: 0 4px 15px #00000015;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media(max-width:600px) {
+
   .cover-names {
     font-size: clamp(50px, 14vw, 70px);
   }
@@ -645,10 +759,23 @@ body {
   .time-box {
     width: 72px;
   }
+
+  .map-frame iframe {
+    height: 280px;
+  }
+
+  .map-card {
+    margin-top: 30px;
+    padding: 9px;
+  }
 }
 
+/* REDUCED MOTION ACCESSIBILITY */
+
 @media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     scroll-behavior: auto !important;
     transition: none !important;
@@ -694,13 +821,14 @@ body {
     </button>
 
   </div>
+
 </section>
 
 <!-- INVITATION CONTENT -->
 
 <main id="invitation">
 
-  <!-- FLOWER ANIMATION -->
+  <!-- FALLING FLOWERS -->
 
   <div class="flower-layer" aria-hidden="true">
     <span>✿</span>
@@ -717,8 +845,11 @@ body {
   <!-- WELCOME -->
 
   <section class="invitation-section">
+
     <div class="eyebrow">WITH LOVE AND HAPPINESS</div>
+
     <h2 class="section-title">A Beautiful Beginning</h2>
+
     <div class="gold-line"></div>
 
     <p class="script-text">
@@ -726,12 +857,18 @@ body {
       We would be delighted to have you
       with us as we celebrate this special day.
     </p>
+
   </section>
 
   <!-- COUPLE PHOTO -->
 
   <section class="couple-photo">
-    <img src="./Images/inside-image.png" alt="Althaf and Ameena">
+
+    <img
+      src="./Images/inside-image.png"
+      alt="Althaf and Ameena"
+    >
+
   </section>
 
   <!-- EVENT DETAILS -->
@@ -739,23 +876,84 @@ body {
   <section class="invitation-section">
 
     <div class="eyebrow">SAVE THE DATE</div>
+
     <h2 class="section-title">Wedding Reception</h2>
+
     <div class="gold-line"></div>
 
     <div class="details-card">
 
-      <div class="detail-date">Sunday, 10 January 2027</div>
+      <div class="detail-date">
+        Sunday, 10 January 2027
+      </div>
 
       <div class="detail-label">TIME</div>
-      <div class="detail-value">6:00 PM – 9:00 PM</div>
+
+      <div class="detail-value">
+        6:00 PM – 9:00 PM
+      </div>
 
       <div class="detail-label">VENUE</div>
+
       <div class="detail-value">
         Riva Convention Centre<br>
-        Thottumugham
+        Thottumugham, Aluva
       </div>
 
     </div>
+
+  </section>
+
+  <!-- VENUE MAP -->
+
+  <section class="invitation-section" id="venue-map">
+
+    <div class="eyebrow">FIND YOUR WAY</div>
+
+    <h2 class="section-title">Our Venue</h2>
+
+    <div class="gold-line"></div>
+
+    <p class="script-text">
+      We look forward to welcoming you.
+      Find us at the location below.
+    </p>
+
+    <div class="map-card">
+
+      <div class="map-frame">
+
+        <iframe
+          src="https://maps.google.com/maps?q=Riva%20Convention%20Centre%2C%20497G%2BWHJ%2C%20Thottumugham%2C%20Aluva%2C%20Kerala%20683105&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          title="Riva Convention Centre location map"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+      </div>
+
+      <div class="map-details">
+
+        <h3>Riva Convention Centre</h3>
+
+        <p>
+          Thottumugham, Aluva<br>
+          Ernakulam, Kerala – 683105
+        </p>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Riva+Convention+Centre+497G%2BWHJ+Thottumugham+Aluva+Kerala"
+          target="_blank"
+          rel="noopener"
+          class="map-button">
+          GET DIRECTIONS ↗
+        </a>
+
+      </div>
+
+    </div>
+
   </section>
 
   <!-- COUNTDOWN -->
@@ -763,7 +961,9 @@ body {
   <section class="invitation-section">
 
     <div class="eyebrow">COUNTING THE MOMENTS</div>
+
     <h2 class="section-title">Until We Celebrate</h2>
+
     <div class="gold-line"></div>
 
     <div class="countdown">
@@ -789,6 +989,7 @@ body {
       </div>
 
     </div>
+
   </section>
 
   <!-- RSVP -->
@@ -825,12 +1026,22 @@ body {
       <div class="attendance-options">
 
         <label class="attendance-option">
-          <input type="radio" name="attendance" value="Attending" required>
+          <input
+            type="radio"
+            name="attendance"
+            value="Attending"
+            required
+          >
           <span>Joyfully accept</span>
         </label>
 
         <label class="attendance-option">
-          <input type="radio" name="attendance" value="Not Attending" required>
+          <input
+            type="radio"
+            name="attendance"
+            value="Not Attending"
+            required
+          >
           <span>Regretfully decline</span>
         </label>
 
@@ -857,9 +1068,13 @@ body {
 
     </form>
 
-    <!-- SUCCESS MESSAGE: SHOWN AFTER RSVP -->
+    <!-- RSVP SUCCESS SCREEN -->
 
-    <div id="rsvpSuccess" class="rsvp-success" style="display:none;">
+    <div
+      id="rsvpSuccess"
+      class="rsvp-success"
+      style="display:none;"
+    >
 
       <div class="success-icon">✓</div>
 
@@ -877,7 +1092,7 @@ body {
 
   </section>
 
-  <!-- THANK YOU -->
+  <!-- THANK YOU FOOTER -->
 
   <section class="thank-you">
 
@@ -900,18 +1115,20 @@ body {
 
 </main>
 
-<!-- MUSIC -->
+<!-- WEDDING MUSIC -->
 
 <audio id="weddingMusic" loop preload="auto">
-  <source src="./Audio/wedding-music.mp3" type="audio/mpeg">
+  <source
+    src="./Audio/wedding-music.mp3"
+    type="audio/mpeg"
+  >
 </audio>
 
 <button
   class="music-button"
   id="musicButton"
   style="display:none"
-  onclick="toggleMusic()"
->
+  onclick="toggleMusic()">
   ♫ Music Off
 </button>
 
@@ -959,60 +1176,8 @@ function toggleMusic() {
     musicButton.textContent = "♫ Music Off";
 
   }
+
 }
-
-
-<!-- VENUE LOCATION MAP -->
-
-<section class="invitation-section" id="venue-map">
-
-  <div class="eyebrow">FIND YOUR WAY</div>
-
-  <h2 class="section-title">Our Venue</h2>
-
-  <div class="gold-line"></div>
-
-  <p class="script-text">
-    We look forward to welcoming you.
-    Find us at the location below.
-  </p>
-
-  <div class="map-card">
-
-    <div class="map-frame">
-      <iframe
-        src="https://maps.google.com/maps?q=Riva%20Convention%20Centre%2C%20Thottumugham%2C%20Aluva%2C%20Kerala%20683105&t=&z=16&ie=UTF8&iwloc=&output=embed"
-        width="100%"
-        height="350"
-        style="border:0;"
-        loading="lazy"
-        allowfullscreen
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
-    </div>
-
-    <div class="map-details">
-
-      <h3>Riva Convention Centre</h3>
-
-      <p>
-        Thottumugham, Aluva<br>
-        Ernakulam, Kerala – 683105
-      </p>
-
-      <a
-        href="https://www.google.com/maps/search/?api=1&query=Riva+Convention+Centre+Thottumugham+Aluva+Kerala"
-        target="_blank"
-        rel="noopener"
-        class="map-button">
-        GET DIRECTIONS ↗
-      </a>
-
-    </div>
-
-  </div>
-
-</section>
 
 /* COUNTDOWN */
 
@@ -1040,6 +1205,7 @@ function updateCountdown() {
 
   document.getElementById("seconds").textContent =
     String(seconds).padStart(2, "0");
+
 }
 
 updateCountdown();
@@ -1056,15 +1222,20 @@ rsvpForm.addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const form = this;
+
   const button = form.querySelector('button[type="submit"]');
+
   const status = document.getElementById("rsvpStatus");
 
   const guestName = form.querySelector('[name="name"]').value.trim();
 
-  if (!guestName) return;
+  if (!guestName) {
+    return;
+  }
 
   button.disabled = true;
   button.textContent = "SENDING...";
+
   status.textContent = "Please wait...";
 
   try {
@@ -1079,6 +1250,7 @@ rsvpForm.addEventListener("submit", async function(e) {
       "Thank you, " + guestName + "!";
 
     form.style.display = "none";
+
     document.getElementById("rsvpSuccess").style.display = "block";
 
   } catch (error) {

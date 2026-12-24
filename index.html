@@ -33,7 +33,14 @@ body {
   font-family: Montserrat, sans-serif;
 }
 
-/* HERO COVER */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* =========================
+   OPENING COVER
+========================= */
 
 .hero {
   min-height: 100vh;
@@ -49,23 +56,10 @@ body {
 
   background:
     linear-gradient(
-      rgba(102, 75, 65, 0.34),
-      rgba(102, 75, 65, 0.43)
+      rgba(75, 53, 45, 0.38),
+      rgba(75, 53, 45, 0.48)
     ),
     url("./Images/Opening-Cover.png") center center / cover no-repeat;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(238, 203, 188, 0.18),
-      transparent 65%
-    );
-  pointer-events: none;
 }
 
 .hero-content {
@@ -73,28 +67,27 @@ body {
   z-index: 2;
   width: min(850px, 100%);
   color: #fffaf4;
-  animation: reveal 1.8s ease both;
+  animation: fadeUp 1.8s ease both;
 }
 
 .hero .small {
+  color: #fff4e6;
   font-size: 11px;
   letter-spacing: 5px;
   text-transform: uppercase;
-  color: #fff8ee;
 }
 
 .hero h1 {
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(55px, 8vw, 94px);
-  font-weight: 300;
+  font-size: clamp(48px, 8vw, 90px);
+  font-weight: 400;
   line-height: 1.05;
-  margin: 32px 0;
+  margin: 28px 0;
   color: #fffaf4;
-  text-shadow: 0 3px 20px rgba(60, 40, 30, 0.15);
 }
 
 .amp {
-  color: #e5c987;
+  color: #e3c58d;
   font-family: "Playfair Display", serif;
   font-style: italic;
 }
@@ -103,50 +96,45 @@ body {
   width: 120px;
   height: 1px;
   background: var(--gold);
-  margin: 32px auto;
+  margin: 28px auto;
 }
 
 .hero-subtitle {
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 5px;
-  margin: 25px 0 18px;
-  color: #fffaf4;
+  margin: 20px 0;
 }
 
 .hero-date {
   font-family: "Playfair Display", serif;
   font-size: 18px;
-  letter-spacing: 1px;
-  color: #fffaf4;
   margin: 20px 0;
 }
 
 .monogram {
-  margin-top: 38px;
+  margin-top: 30px;
   font-family: "Cormorant Garamond", serif;
   font-size: 15px;
   letter-spacing: 5px;
-  color: #fff4df;
 }
 
 .open-btn {
   margin-top: 30px;
   background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(231, 204, 151, 0.9);
+  border: 1px solid #e1c48e;
   color: white;
-  padding: 13px 30px;
+  padding: 15px 35px;
   letter-spacing: 3px;
-  font-size: 10px;
+  font-size: 11px;
   transition: .4s;
-  cursor: pointer;
 }
 
 .open-btn:hover {
-  background: #c2a16b;
+  background: #b99a62;
   transform: translateY(-3px);
 }
 
-@keyframes reveal {
+@keyframes fadeUp {
   from {
     opacity: 0;
     transform: translateY(25px);
@@ -157,7 +145,9 @@ body {
   }
 }
 
-/* FLOATING FLOWERS */
+/* =========================
+   FLOATING FLOWERS
+========================= */
 
 .petals {
   position: absolute;
@@ -171,31 +161,60 @@ body {
   position: absolute;
   top: -40px;
   color: #fff0e9;
-  opacity: .65;
-  font-size: 19px;
+  opacity: .7;
+  font-size: 18px;
   animation: petalFall linear infinite;
 }
 
-.petal:nth-child(1) { left: 10%; animation-duration: 13s; }
-.petal:nth-child(2) { left: 28%; animation-duration: 16s; animation-delay: 3s; }
-.petal:nth-child(3) { left: 48%; animation-duration: 14s; animation-delay: 1s; }
-.petal:nth-child(4) { left: 70%; animation-duration: 17s; animation-delay: 4s; }
-.petal:nth-child(5) { left: 88%; animation-duration: 15s; animation-delay: 2s; }
+.petal:nth-child(1) {
+  left: 10%;
+  animation-duration: 12s;
+}
+
+.petal:nth-child(2) {
+  left: 28%;
+  animation-duration: 15s;
+  animation-delay: 3s;
+}
+
+.petal:nth-child(3) {
+  left: 48%;
+  animation-duration: 13s;
+  animation-delay: 1s;
+}
+
+.petal:nth-child(4) {
+  left: 70%;
+  animation-duration: 16s;
+  animation-delay: 4s;
+}
+
+.petal:nth-child(5) {
+  left: 88%;
+  animation-duration: 14s;
+  animation-delay: 2s;
+}
 
 @keyframes petalFall {
   0% {
     transform: translateY(-30px) rotate(0deg);
     opacity: 0;
   }
-  15% { opacity: .7; }
-  85% { opacity: .6; }
+  15% {
+    opacity: .7;
+  }
+  85% {
+    opacity: .6;
+  }
   100% {
     transform: translateY(110vh) translateX(70px) rotate(300deg);
     opacity: 0;
   }
 }
 
-/* INVITATION CONTENT */
+/* =========================
+   INVITATION CONTENT
+========================= */
 
 #invitation {
   display: none;
@@ -203,13 +222,126 @@ body {
 
 #invitation.show {
   display: block;
-  animation: fadeIn 1.2s ease;
+  animation: contentFade 1.3s ease both;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: none; }
+@keyframes contentFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
+
+/* =========================
+   FULL SCREEN COUPLE SECTION
+========================= */
+
+.couple-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: #d9b9ae;
+  isolation: isolate;
+}
+
+.couple-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.couple-background img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  animation: photoReveal 2.5s ease both;
+}
+
+@keyframes photoReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.couple-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(65, 42, 35, 0.38),
+      rgba(65, 42, 35, 0.22),
+      rgba(65, 42, 35, 0.50)
+    );
+}
+
+.couple-content {
+  width: min(800px, 100%);
+  color: #fffaf3;
+  animation: fadeUp 2s ease both;
+  text-shadow: 0 2px 12px rgba(40, 25, 20, 0.25);
+}
+
+.couple-content .small {
+  color: #fff4e9;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+.couple-content .names {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(48px, 8vw, 85px);
+  line-height: 1.08;
+  font-weight: 400;
+  margin: 25px 0;
+  color: #fffaf3;
+}
+
+.couple-content .amp {
+  color: #e6c98c;
+}
+
+.couple-content .rule {
+  width: 100px;
+  height: 1px;
+  background: #e6c98c;
+  margin: 28px auto;
+}
+
+.couple-content .invite-text {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(17px, 2.5vw, 23px);
+  font-style: italic;
+  line-height: 1.8;
+  color: #fffaf3;
+  margin: 20px 0;
+}
+
+.couple-monogram {
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 6px;
+  font-size: 17px;
+  margin-top: 28px;
+  color: #f0d8a8;
+}
+
+/* =========================
+   RECEPTION DETAILS
+========================= */
 
 .section {
   padding: 85px 22px;
@@ -242,62 +374,6 @@ body {
   margin: 22px auto;
 }
 
-.names {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 55px;
-  color: #80664e;
-  line-height: 1.1;
-}
-
-.invite-text {
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: 19px;
-  line-height: 1.7;
-  margin: 20px 0 28px;
-}
-
-/* COUPLE PHOTO */
-
-.photo-arch {
-  position: relative;
-  width: min(370px, 90%);
-  height: 460px;
-  margin: 45px auto;
-  overflow: visible;
-  border-radius: 190px 190px 12px 12px;
-  background: #eadfd3;
-  box-shadow: 0 15px 40px #80664e20;
-}
-
-.photo-arch img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center;
-  border-radius: inherit;
-}
-
-.flower {
-  position: absolute;
-  z-index: 2;
-  color: #c59e9b;
-  font-size: 32px;
-  pointer-events: none;
-  animation: flowerFloat 4s ease-in-out infinite;
-}
-
-.flower-left { left: -22px; top: 32%; }
-.flower-right { right: -22px; top: 58%; animation-delay: 1.5s; }
-
-@keyframes flowerFloat {
-  0%, 100% { transform: translateY(0) rotate(-10deg); }
-  50% { transform: translateY(-12px) rotate(12deg); }
-}
-
-/* RECEPTION DETAILS */
-
 .details {
   max-width: 520px;
   margin: 30px auto;
@@ -318,7 +394,9 @@ body {
   margin: 18px 0;
 }
 
-/* COUNTDOWN */
+/* =========================
+   COUNTDOWN
+========================= */
 
 .countdown {
   display: flex;
@@ -348,7 +426,9 @@ body {
   letter-spacing: 1px;
 }
 
-/* ENDING */
+/* =========================
+   ENDING
+========================= */
 
 .ending {
   padding: 95px 20px;
@@ -363,7 +443,9 @@ body {
   line-height: 1.8;
 }
 
-/* MUSIC BUTTON */
+/* =========================
+   MUSIC BUTTON
+========================= */
 
 .music {
   position: fixed;
@@ -377,18 +459,21 @@ body {
   border-radius: 30px;
   font-size: 11px;
   box-shadow: 0 4px 15px #00000015;
-  cursor: pointer;
 }
 
-/* MOBILE */
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
 
-@media(max-width: 480px) {
+@media(max-width: 600px) {
+
   .hero {
+    padding: 25px 18px;
     background-position: center center;
   }
 
   .hero h1 {
-    font-size: 54px;
+    font-size: clamp(43px, 12vw, 58px);
   }
 
   .hero .small {
@@ -401,19 +486,48 @@ body {
     letter-spacing: 3px;
   }
 
+  .hero-date {
+    font-size: 16px;
+  }
+
+  .couple-section {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 30px 18px;
+  }
+
+  .couple-background img {
+    object-position: center center;
+  }
+
+  .couple-content .small {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .couple-content .names {
+    font-size: clamp(43px, 12vw, 60px);
+  }
+
+  .couple-content .invite-text {
+    font-size: 17px;
+  }
+
   .section {
     padding: 70px 18px;
   }
 
-  .photo-arch {
-    height: 390px;
-    width: 88%;
+  .section-title {
+    font-size: 37px;
   }
 
-  .names { font-size: 46px; }
-  .section-title { font-size: 37px; }
-  .date { font-size: 29px; }
-  .ending p { font-size: 19px; }
+  .date {
+    font-size: 29px;
+  }
+
+  .ending p {
+    font-size: 19px;
+  }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -430,7 +544,7 @@ body {
 
 <body>
 
-<!-- WEDDING COVER -->
+<!-- OPENING COVER -->
 
 <section class="hero" id="cover">
 
@@ -475,43 +589,53 @@ body {
 
 <main id="invitation">
 
-  <section class="section">
+  <!-- FULL SCREEN COUPLE PHOTO -->
 
-    <div class="small">A beautiful beginning</div>
+  <section class="couple-section">
 
-    <div class="names">
-      Althaf <span style="color:#b99a62">&</span> Ameena
-    </div>
-
-    <div class="rule"></div>
-
-    <div class="photo-arch">
-      <span class="flower flower-left">✿</span>
-
+    <div class="couple-background">
       <img
         src="./Images/inside-image.webp"
         alt="Althaf and Ameena"
       >
-
-      <span class="flower flower-right">✿</span>
     </div>
 
-    <p class="invite-text">
-      Two hearts, one beautiful journey.<br>
-      We would be honoured by your presence.
-    </p>
+    <div class="couple-content">
+
+      <div class="small">
+        A Beautiful Beginning
+      </div>
+
+      <div class="names">
+        Althaf <span class="amp">&</span> Ameena
+      </div>
+
+      <div class="rule"></div>
+
+      <p class="invite-text">
+        Two hearts, one beautiful journey.<br>
+        We would be honoured by your presence.
+      </p>
+
+      <div class="couple-monogram">
+        A & A
+      </div>
+
+    </div>
 
   </section>
 
-  <!-- RECEPTION -->
+  <!-- RECEPTION DETAILS -->
 
-  <section class="section" style="background:#f4ece3">
+  <section class="section">
 
     <div class="small">
       You are cordially invited to celebrate
     </div>
 
-    <h2 class="section-title">Wedding Reception</h2>
+    <h2 class="section-title">
+      Wedding Reception
+    </h2>
 
     <div class="rule"></div>
 
@@ -540,9 +664,15 @@ body {
 
   <section class="section">
 
-    <div class="small">Counting the moments</div>
+    <div class="small">
+      Counting the moments
+    </div>
 
-    <h2 class="section-title">Until We Celebrate</h2>
+    <h2 class="section-title">
+      Until We Celebrate
+    </h2>
+
+    <div class="rule"></div>
 
     <div class="countdown">
 
@@ -570,13 +700,17 @@ body {
 
   </section>
 
-  <!-- ENDING -->
+  <!-- THANK YOU -->
 
   <section class="ending">
 
-    <div class="small">With love and gratitude</div>
+    <div class="small">
+      With love and gratitude
+    </div>
 
-    <h2 class="section-title">Thank You</h2>
+    <h2 class="section-title">
+      Thank You
+    </h2>
 
     <p>
       Your presence and blessings<br>
@@ -611,7 +745,9 @@ body {
 
 <script>
 
-/* MUSIC CONTROL */
+/* =========================
+   MUSIC CONTROL
+========================= */
 
 const music = document.getElementById("weddingMusic");
 const musicButton = document.getElementById("musicButton");
@@ -653,7 +789,9 @@ function toggleMusic() {
   }
 }
 
-/* LIVE COUNTDOWN */
+/* =========================
+   LIVE COUNTDOWN
+========================= */
 
 function updateCountdown() {
 
@@ -665,9 +803,18 @@ function updateCountdown() {
   const diff = Math.max(0, target - now);
 
   const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const minutes = Math.floor((diff % 3600000) / 60000);
-  const seconds = Math.floor((diff % 60000) / 1000);
+
+  const hours = Math.floor(
+    (diff % 86400000) / 3600000
+  );
+
+  const minutes = Math.floor(
+    (diff % 3600000) / 60000
+  );
+
+  const seconds = Math.floor(
+    (diff % 60000) / 1000
+  );
 
   document.getElementById("days").textContent =
     String(days).padStart(2, "0");
